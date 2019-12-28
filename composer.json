@@ -1,0 +1,8 @@
+{
+  "require": {
+    "auth0/auth0-php": "~5.0"
+  },
+  "config": {
+    "vendor-dir": "interface/vendor"
+  }
+}

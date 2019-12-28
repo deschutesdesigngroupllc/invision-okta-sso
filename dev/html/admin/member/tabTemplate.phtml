@@ -1,0 +1,6 @@
+<ips:template parameters="$mainColumnBlocks" />
+<div class='ipsPad'>
+    {{foreach $mainColumnBlocks as $block}}
+        {$block->output()|raw}
+    {{endforeach}}
+</div>

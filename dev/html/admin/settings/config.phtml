@@ -1,0 +1,41 @@
+<ips:template parameters="$form"/>
+<div class="ipsBox ipsSpacer_bottom">
+    <h2 class="ipsFieldRow_section">Connection Status</h2>
+    <div class="ipsPad">The Auth0 Authentication and Management API allows the Auth0 Single Sign-On Application to interact with Auth0 - the central identity provider. The API allows functions such as syncing users between the local and central database and creating new users to offer a seamless login experience.</div>
+    <ul class="ipsPad ipsDataList">
+        <li class="ipsDataItem">
+                <span class="ipsDataItem_generic ipsDataItem_size6">
+                    <strong>Status</strong>
+                </span>
+            <span class="ipsDataItem_generic">
+                {{if isset( \IPS\auth0\Manager\Configuration::i()->clientCredentials['access_token'] )}}
+                    <span class="ipsBadge ipsBadge_positive">Authorized</span>
+                {{else}}
+                    <span class="ipsBadge ipsBadge_negative">Unauthorized</span>
+                {{endif}}
+            </span>
+        </li>
+        <li class="ipsDataItem">
+            <span class="ipsDataItem_generic ipsDataItem_size6">
+                <strong>Scope</strong>
+            </span>
+            <span class="ipsDataItem_generic">
+                {expression="\IPS\auth0\Manager\Configuration::i()->clientCredentials['scope']"}
+            </span>
+        </li>
+        <li class="ipsDataItem">
+            <span class="ipsDataItem_generic ipsDataItem_size6">
+                <strong>Expires</strong>
+            </span>
+            <span class="ipsDataItem_generic">
+                {{if isset( \IPS\auth0\Manager\Configuration::i()->clientCredentials['expires_in'] )}}
+                    {expression="\IPS\auth0\Manager\Configuration::i()->clientCredentials['expires_in']"} seconds
+                {{endif}}
+            </span>
+        </li>
+    </ul>
+    <div class="ipsAreaBackground_light ipsClearfix ipsType_center ipsPad">
+        <a href="{url='app=auth0&module=settings&controller=config&do=refresh'}" class="ipsButton ipsButton_primary " role="button">Refresh Authorization Status</a>
+    </div>
+</div>
+{$form|raw}

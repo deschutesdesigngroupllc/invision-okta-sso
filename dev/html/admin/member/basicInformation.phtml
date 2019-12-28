@@ -1,0 +1,31 @@
+<ips:template parameters="$connection" />
+<div class='acpMemberView_info ipsBox' data-controller="auth0.admin.members.Auth0">
+    <div class='acpMemberView_coverPhoto'>
+    </div>
+    <div class='acpMemberView_photo'>
+        <span class='ipsUserPhoto ipsUserPhoto_large ipsPad_half'>
+            <img src='{$connection["picture"]}' alt=''>
+        </span>
+    </div>
+    <div class='ipsPad'>
+        <p class='ipsType_pageTitle acpMemberView_username ipsTruncate ipsTruncate_line'>
+            {$connection['name']}
+        </p>
+        <p class='ipsType_reset ipsType_medium acpMemberView_email'>
+            {$connection['email']}
+        </p>
+        <p class='ipsType_reset ipsType_light ipsType_normal'></p>
+        <hr class='ipsHr'>
+        <ul class='ipsList_reset'>
+            <li class="ipsSpacer_bottom ipsSpacer_half">
+                <a href='#' class='ipsButton ipsButton_light ipsButton_small ipsButton_fullWidth' data-action='disassociateAccount' data-itemID="{$connection['user_id']}">{lang="auth0_member_button_disassociate"}</a>
+            </li>
+            <li class="ipsSpacer_bottom ipsSpacer_half">
+                <a href='{url="app=auth0&module=settings&controller=users&do=user&id={$connection['user_id']}"}' target='_blank' class='ipsButton ipsButton_light ipsButton_small ipsButton_fullWidth' data-ipsDialog data-ipsDialog-title="User Metadata">{lang="auth0_member_button_user_metadata"}</a>
+            </li>
+            <li class="ipsSpacer_half">
+                <a href='{url="app=auth0&module=settings&controller=users&do=app&id={$connection['user_id']}"}' target='_blank' class='ipsButton ipsButton_light ipsButton_small ipsButton_fullWidth' data-ipsDialog data-ipsDialog-title="App Metadata">{lang="auth0_member_button_app_metadata"}</a>
+            </li>
+        </ul>
+    </div>
+</div>
