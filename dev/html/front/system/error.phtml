@@ -1,0 +1,26 @@
+<ips:template parameters="$error, $description" />
+<h1 class="ipsType_veryLarge ipsType_center ipsSpacer_both">{lang="auth0_error_title"}</h1>
+<div class="perscomErrorBox ipsPos_center">
+    <div class="ipsBox ipsPad ipsType_center">
+        <i class="fa fa-exclamation-circle ipsType_huge"></i>
+        <p class="ipsType_reset ipsType_light ipsType_large">
+            Error: {$error}
+        </p>
+        <div id="elErrorMessage" class="ipsPos_center">
+            {$description}
+        </div>
+        <hr class="ipsHr">
+        <ul class="ipsList_inline">
+            <li>
+                <a href="{url='app=core&module=contact&controller=contact' seoTemplate='contact'}" title="{lang='contact'}" class="ipsButton ipsButton_light ipsButton_medium">
+                    {lang="contact"}
+                </a>
+            </li>
+            <li>
+                <a href="{url='app=auth0&module=system&controller=login' seoTemplate='auth0_login'}" class="ipsButton ipsButton_primary ipsButton_medium" title="{lang='auth0_error_try_again'}">
+                    {lang="auth0_error_try_again"}
+                </a>
+            </li>
+        </ul>
+    </div>
+</div>

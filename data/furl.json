@@ -6,12 +6,16 @@
       "real": "app=auth0&module=system&controller=login"
     },
     "auth0_link": {
-      "friendly": "auth0/link",
+      "friendly": "auth0/login/link",
       "real": "app=auth0&module=system&controller=login&do=link"
     },
     "auth0_verify": {
-      "friendly": "auth0/verify",
+      "friendly": "auth0/login/verify",
       "real": "app=auth0&module=system&controller=login&do=verify"
+    },
+    "auth0_error": {
+      "friendly": "auth0/login/error",
+      "real": "app=auth0&module=system&controller=login&do=error"
     }
   }
 }

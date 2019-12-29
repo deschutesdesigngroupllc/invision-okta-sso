@@ -169,4 +169,21 @@ class _login extends \IPS\Dispatcher\Controller
         \IPS\Output::i()->title = \IPS\Member::loggedIn()->language()->addToStack('login');
         \IPS\Output::i()->output = \IPS\Theme::i()->getTemplate( 'system' )->verify( \IPS\auth0\Manager\Configuration::i()->loginHandler );
     }
+
+    /**
+     * Display Error
+     *
+     * Shows an error that occurred during the oauth flow
+     *
+     * @return	void
+     */
+    protected function error()
+    {
+        // Output our error
+        \IPS\Output::i()->bodyClasses[] = 'ipsLayout_minimal';
+        \IPS\Output::i()->sidebar['enabled'] = FALSE;
+        \IPS\Output::i()->pageCaching = FALSE;
+        \IPS\Output::i()->title = \IPS\Member::loggedIn()->language()->addToStack( 'auth0_error' );
+        \IPS\Output::i()->output = \IPS\Theme::i()->getTemplate( 'system' )->error( \IPS\Request::i()->error, \IPS\Request::i()->error_description );
+    }
 }

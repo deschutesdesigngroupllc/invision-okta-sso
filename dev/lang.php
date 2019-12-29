@@ -30,7 +30,7 @@ $lang = array(
     'menutab__auth0' => 'Auth0 SSO',
     'menu__auth0_settings' => 'Configuration',
     'menu__auth0_settings_config' => 'API Access',
-    'menu__auth0_settings_users' => 'Users',
+    'menu__auth0_settings_settings' => 'Settings',
     'menu__auth0_settings_handler' => 'Login Handler',
 
     // Settings
@@ -55,6 +55,10 @@ $lang = array(
     'auth0_client_secret_base64_desc' => 'Enable this if your Client Secret is base64 encoded. This information is found below the Client Secret field in the Auth0 dashboard.',
     'auth0_full_logout' => 'Full Logout',
     'auth0_full_logout_desc' => 'Logout of auth0 when a user logs out of Invision Power Board locally.',
+    'auth0_settings_registration_header' => 'Registration',
+    'auth0_settings_registration_message' => 'Adjust settings for new users registering with your community through Auth0.',
+    'auth0_settings_registration_email_verification' => 'Require Email Verification',
+    'auth0_settings_registration_email_verification_desc' => 'Does a user need to verify their email address before they can login?',
 
     // Messages
     'auth0_message_users_synced' => 'All users have been synced with Auth0',
@@ -72,12 +76,16 @@ $lang = array(
     'auth0_link_email' => 'Email',
 
     // Errors
+    'auth0_error' => 'Error',
     'auth0_error_no_id_token' => 'No ID token was returned with the OAuth authorization flow. Please contact your system administrator for more assistance.',
     'auth0_error_no_remote_id' => 'No user ID was found in your ID token. Please contact your system administrator for more assistance.',
     'auth0_error_no_email' => 'No email was found in your ID token. Please contact your system administrator for more assistance.',
     'auth0_error_member_not_found_link' => 'Unable to find the member your account is linked with.',
     'auth0_error_invalid_token' => 'The ID token associated with your account is invalid.',
     'auth0_error_token_not_found' => 'Unable to locate the ID token associated with your account.',
+    'auth0_error_title' => 'Oops, there\'s been an error!',
+    'auth0_error_message' => 'If this error continues to happen, please contact one our administrators for additional assistance.',
+    'auth0_error_try_again' => 'Try Again',
 
     // Member ACP Profile Tab
     'memberACPProfileTitle_auth0_MemberACPProfileTab' => 'Auth0 Account',
@@ -85,7 +93,7 @@ $lang = array(
     'auth0_member_button_user_metadata' => 'View User Metadata',
     'auth0_member_button_app_metadata' => 'View App Metadata',
 
-    // Profile Feilds,
+    // Profile Fields
     'auth0_pfield_settings' => 'Auth0 Settings',
     'auth0_pfield_key' => 'User Metadata Key',
     'auth0_pfield_key_desc' => 'If you choose to sync user data with Auth0, this will be the key the data is saved under within the user\'s metadata.',
