@@ -67,7 +67,7 @@ class auth0_hook_loginMethod extends _HOOK_CLASS_
             }
 
             // User still needs to validate their email
-            elseif ( $exception->getCode() === \IPS\auth0\Login\Exception::AUTH0_VALIDATE_EMAIL )
+            elseif ( $exception->getCode() === \IPS\auth0\Login\Exception::AUTH0_VALIDATE_EMAIL AND \IPS\Settings::i()->auth0_settings_registration_email_verification )
             {
                 // Redirect user to verify screen
                 \IPS\Output::i()->redirect( \IPS\Http\Url::internal( 'app=auth0&module=system&controller=login&do=verify', 'front', 'auth0_verify' ) );

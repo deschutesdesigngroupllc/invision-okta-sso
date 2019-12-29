@@ -2,10 +2,9 @@
 
 namespace IPS\auth0\modules\admin\settings;
 
-/* To prevent PHP errors (extending class does not exist) revealing path */
-
 use GuzzleHttp\Exception\ClientException;
 
+/* To prevent PHP errors (extending class does not exist) revealing path */
 if ( !\defined( '\IPS\SUITE_UNIQUE_KEY' ) )
 {
 	header( ( isset( $_SERVER['SERVER_PROTOCOL'] ) ? $_SERVER['SERVER_PROTOCOL'] : 'HTTP/1.0' ) . ' 403 Forbidden' );
@@ -13,9 +12,9 @@ if ( !\defined( '\IPS\SUITE_UNIQUE_KEY' ) )
 }
 
 /**
- * users
+ * settings
  */
-class _users extends \IPS\Dispatcher\Controller
+class _settings extends \IPS\Dispatcher\Controller
 {
 	/**
 	 * Execute
@@ -25,7 +24,7 @@ class _users extends \IPS\Dispatcher\Controller
 	public function execute()
 	{
 	    // Check permissions
-		\IPS\Dispatcher::i()->checkAcpPermission( 'users_manage' );
+		\IPS\Dispatcher::i()->checkAcpPermission( 'settings_manage' );
 
 		// Call parent
 		parent::execute();
@@ -41,6 +40,11 @@ class _users extends \IPS\Dispatcher\Controller
         // Create our configuration form
         $form = new \IPS\Helpers\Form;
 
+        // Registration
+        $form->addHeader( 'auth0_settings_registration_header' );
+        $form->addMessage( 'auth0_settings_registration_message' );
+        $form->add( new \IPS\Helpers\Form\YesNo( 'auth0_settings_registration_email_verification', \IPS\Settings::i()->auth0_settings_registration_email_verification, TRUE ) );
+
         // Member Sync
         $form->addHeader( 'auth0_settings_sync_header' );
         $form->addMessage( 'auth0_settings_sync_message' );
@@ -55,7 +59,7 @@ class _users extends \IPS\Dispatcher\Controller
         }
 
         // Output
-        \IPS\Output::i()->title = \IPS\Member::loggedIn()->language()->addToStack( 'menu__auth0_settings_users' );
+        \IPS\Output::i()->title = \IPS\Member::loggedIn()->language()->addToStack( 'menu__auth0_settings_settings' );
         \IPS\Output::i()->output = $form;
     }
 

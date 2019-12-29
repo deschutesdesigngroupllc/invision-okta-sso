@@ -185,7 +185,7 @@ class _Auth0 extends \IPS\Login\Handler\OAuth2\Custom
             $userId = $tokenDecoded['sub'];
 
             // If it has been verified
-            if ( !$tokenDecoded[ 'email_verified' ] OR empty( $tokenDecoded[ 'email_verified' ] ) OR $tokenDecoded[ 'email_verified' ] == '' )
+            if ( !$tokenDecoded[ 'email_verified' ] OR empty( $tokenDecoded[ 'email_verified' ] ) OR $tokenDecoded[ 'email_verified' ] == '' AND \IPS\Settings::i()->auth0_settings_registration_email_verification )
             {
                 // Store our tokens so we can retrieve them during the verification process
                 $_SESSION['auth0_access_token'] = json_encode( $accessToken );
