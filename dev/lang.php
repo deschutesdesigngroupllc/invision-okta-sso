@@ -32,6 +32,10 @@ $lang = array(
     'menu__auth0_settings_config' => 'API Access',
     'menu__auth0_settings_settings' => 'Settings',
     'menu__auth0_settings_handler' => 'Login Handler',
+    'menu__auth0_support' => 'Support',
+    'menu__auth0_support_support' => 'Customer Support',
+    'menu__auth0_support_support_forums' => 'Community Forums',
+    'menu__auth0_support_support_auth0' => 'Auth0 Documentation',
 
     // Settings
     'auth0_settings_transfer_users_header' => 'Sync Users',
@@ -46,7 +50,7 @@ $lang = array(
     'auth0_settings_sync_header' => 'Member Sync',
     'auth0_settings_sync_message' => 'Manage how member\'s data will be updated with Auth0 when it is changed locally. These actions happen when a member updates their profile on their own or the ProfileSync task is executed. User\'s data will be merged with their Auth0 User and App Metadata. This allows other applications that integrate with Auth0 to use information about a user from Invision Power Board. Each custom profile field can be synced to Auth0 with it\'s own custom key. To view a user\'s current metadata, visit their ACP Member Profile and click on the Auth0 tab.',
     'auth0_settings_sync_profile_information' => 'Sync Profile Data',
-    'auth0_settings_sync_profile_information_desc' => 'Sync the user\'s profile data with Auth0. The data will be set as the user\'s metadata. The information can then be retrieved by other applications that use Auth0 for authentication.',
+    'auth0_settings_sync_profile_information_desc' => 'Sync the user\'s profile data with Auth0. The data will be set as the user\'s metadata. The information can then be retrieved by other applications that use Auth0 for authentication and authorization.',
     'auth0_settings_sync_delete' => 'Delete User',
     'auth0_settings_sync_delete_desc' => 'Delete the user from Auth0 when the member is deleted locally.',
     'auth0_jwt_signing_signature' => 'JWT Signature Algorithm',
@@ -61,6 +65,7 @@ $lang = array(
     'auth0_settings_registration_email_verification_desc' => 'Does a user need to verify their email address before they can login?',
     'auth0_settings_sync_profile_overwrite' => 'Overwrite Profile Data',
     'auth0_settings_sync_profile_overwrite_desc' => 'When syncing profile data in a multi-application scenario, typically new data is merged with the old metadata. This prevents one application from overwriting user data that was saved by another application. You can override this behavior and force each profile sync to save all new data and erase what was previously saved.',
+    'auth0_settings_custom_profile_fields' => 'Custom Profile Fields',
 
     // Messages
     'auth0_message_users_synced' => 'All users have been synced with Auth0',

@@ -61,6 +61,13 @@ class _settings extends \IPS\Dispatcher\Controller
             $form->saveAsSettings();
         }
 
+        // Add profile fields button
+        \IPS\Output::i()->sidebar['actions']['profile_fields'] = array(
+            'icon' => 'user',
+            'title' => 'auth0_settings_custom_profile_fields',
+            'link' => \IPS\Http\Url::internal( 'app=core&module=membersettings&controller=profiles' )
+        );
+
         // Output
         \IPS\Output::i()->title = \IPS\Member::loggedIn()->language()->addToStack( 'menu__auth0_settings_settings' );
         \IPS\Output::i()->output = $form;
