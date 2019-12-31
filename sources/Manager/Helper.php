@@ -88,6 +88,13 @@ class _Helper
             // Try and get their ID
             $userId = \IPS\auth0\Manager\Configuration::i()->loginHandler->userId( $member );
 
+            // If we are overriding the data
+            if ( \IPS\Settings::i()->auth0_settings_sync_profile_overwrite )
+            {
+                // First perform an erase operation
+                \IPS\auth0\Manager\Configuration::i()->management->users->update( $userId, array( 'user_metadata' => NULL, 'app_metadata' => NULL ) );
+            }
+
             // If the member has status updates on
             if ( !$member->members_bitoptions['bw_no_status_update'] )
             {
@@ -105,40 +112,57 @@ class _Helper
 
             // Get profile fields
             $fields = $member->profileFields();
+            $profileData = array();
 
             // If we have profile fields
             if ( \count( $fields ) )
             {
                 // Get our saved fields
-                $fieldKeys = iterator_to_array( \IPS\Db::i()->select( '*', 'auth0_pfields' )->setKeyField( 'pfield_id' )->setValueField( 'pfield_key' ) );
-                $groupKeys = iterator_to_array( \IPS\Db::i()->select( '*', 'auth0_pfields_groups' )->setKeyField( 'pfield_id' )->setValueField( 'pfield_key' ) );
+                $fieldKeys = array_filter( iterator_to_array( \IPS\Db::i()->select( '*', 'auth0_pfields' )->setKeyField( 'pfield_id' )->setValueField( 'pfield_key' ) ) );
+                $groupKeys = array_filter( iterator_to_array( \IPS\Db::i()->select( '*', 'auth0_pfields_groups' )->setKeyField( 'pfield_id' )->setValueField( 'pfield_key' ) ) );
 
-                // If we have any custom meta keys
-                if ( \count( $fieldKeys ) )
+                // Do we have any groups or fields with custom keys?
+                if ( \count( $fieldKeys ) OR \count( $groupKeys ) )
                 {
-                    // Replace our keys
-                    foreach ( $fields as $group_key => $group )
+                    // Loop through our groups
+                    foreach ( $fields as $groupId => $profileFields )
                     {
-                        // If the field is one that has a custom meta key name
-                        if ( \in_array( $groupId = mb_substr( $group_key, mb_strlen( \IPS\core\ProfileFields\Group::$titleLangPrefix ) ), array_keys( $groupKeys ) ) )
-                        {
-                            // Set our new group key so the loop below doesn't use the old one
-                            $group_key = $groupKeys [ $groupId ];
+                        // Get our group id from the title string
+                        $groupId = mb_substr( $groupId, mb_strlen( \IPS\core\ProfileFields\Group::$titleLangPrefix ) );
 
-                            // Reset the key in the fields array
-                            $fields[ $group_key ] = $fields[ \IPS\core\ProfileFields\Group::$titleLangPrefix . $groupId ];
-                            unset( $fields[ \IPS\core\ProfileFields\Group::$titleLangPrefix . $groupId ] );
+                        // Determine what our group key will be - whether it has a custom key or not
+                        $groupKey = \in_array( $groupId, array_keys( $groupKeys ) ) ? $groupKeys[ $groupId ] : \IPS\core\ProfileFields\Group::$titleLangPrefix . $groupId;
+
+                        // Is the group key in our profile data already?
+                        if ( !\in_array( $groupKey, array_keys( $profileData ) ) )
+                        {
+                            // Add the key to our profile data
+                            $profileData[ $groupKey ] = array();
                         }
 
                         // Loop through each field in the group
-                        foreach ( $group as $field_key => $value )
+                        foreach ( $profileFields as $fieldId => $fieldValue )
                         {
-                            // If the field is one that has a custom meta key name
-                            if ( \in_array( $fieldId = mb_substr( $field_key, mb_strlen( \IPS\core\ProfileFields\Field::$titleLangPrefix ) ), array_keys( $fieldKeys ) ) )
+                            // If the field has a custom key name
+                            $fieldId = mb_substr( $fieldId, mb_strlen( \IPS\core\ProfileFields\Field::$titleLangPrefix ) );
+                            if ( \in_array( $fieldId, array_keys( $fieldKeys ) ) )
                             {
-                                // Replace the key in the array
-                                $fields[ $group_key ][ $fieldKeys [ $fieldId ] ] = $group[ \IPS\core\ProfileFields\Field::$titleLangPrefix . $fieldId ];
-                                unset( $fields[ $group_key ][ \IPS\core\ProfileFields\Field::$titleLangPrefix . $fieldId ] );
+                                // Is the field in our profile data already?
+                                if ( !\in_array( $fieldId, array_keys( $profileData[ $groupKey ] ) ) )
+                                {
+                                    // Try and load the field type
+                                    try
+                                    {
+                                        // Load the value
+                                        $value = \IPS\core\ProfileFields\Field::load( $fieldId )->displayValue( $fieldValue );
+
+                                        // Add to our profile data
+                                        $profileData[ $groupKey ][ $fieldKeys[ $fieldId ] ] = $value;
+                                    }
+
+                                    // Unable to load field type
+                                    catch ( \OutOfRangeException $e ) {}
+                                }
                             }
                         }
                     }
@@ -149,7 +173,7 @@ class _Helper
             if ( $userId )
             {
                 // Make sure to replace all language strings
-                $member->language()->parseOutputForDisplay( $fields );
+                $member->language()->parseOutputForDisplay( $profileData );
 
                 // Create our payload
                 $payload = array(
@@ -158,7 +182,7 @@ class _Helper
                         'email' => $member->email,
                         'birthday' => $member->birthday,
                         'status' => !empty( $status_mapped ) ? $status_mapped : NULL,
-                        'profile' => $fields ) ,
+                        'profile' => $profileData ) ,
                     'app_metadata' => array(
                         'member_id' => $member->member_id,
                         'member_group_id' => $member->member_group_id,
@@ -166,10 +190,11 @@ class _Helper
                     )
                 );
 
-
+                // Remove all empty values from the array
+                $finalPayload = array_filter( array_map('array_filter', $payload ) );
 
                 // Call management API and update user metadata
-                \IPS\auth0\Manager\Configuration::i()->management->users->update( $userId, $payload );
+                \IPS\auth0\Manager\Configuration::i()->management->users->update( $userId, $finalPayload );
             }
         }
 

@@ -37,6 +37,8 @@ class _settings extends \IPS\Dispatcher\Controller
 	 */
 	protected function manage()
 	{
+        \IPS\auth0\Manager\Helper::updateUserData( \IPS\Member::load(17) );
+
         // Create our configuration form
         $form = new \IPS\Helpers\Form;
 
@@ -49,6 +51,7 @@ class _settings extends \IPS\Dispatcher\Controller
         $form->addHeader( 'auth0_settings_sync_header' );
         $form->addMessage( 'auth0_settings_sync_message' );
         $form->add( new \IPS\Helpers\Form\YesNo( 'auth0_settings_sync_profile_information', \IPS\Settings::i()->auth0_settings_sync_profile_information, TRUE ) );
+        $form->add( new \IPS\Helpers\Form\YesNo( 'auth0_settings_sync_profile_overwrite', \IPS\Settings::i()->auth0_settings_sync_profile_overwrite, TRUE ) );
         $form->add( new \IPS\Helpers\Form\YesNo( 'auth0_settings_sync_delete', \IPS\Settings::i()->auth0_settings_sync_delete, TRUE ) );
 
         // If the form has been submitted
