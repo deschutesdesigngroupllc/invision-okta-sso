@@ -1,4 +1,20 @@
 {
+  "name": "deschutesdesigngroupllc/auth0-sso-ipb",
+  "description": "A plug and play Single Sign-On (SSO) application for Invision Power Board powered by Auth0.",
+  "keywords": [
+    "ipb",
+    "sso",
+    "auth0"
+  ],
+  "authors": [
+    {
+      "name": "Jon Erickson",
+      "email": "jon@deschutesdesigngroup.com",
+      "homepage": "https://www.deschutesdesigngroup.com",
+      "role": "Owner"
+    }
+  ],
+  "homepage": "https://www.deschutesdesigngroup.com/",
   "require": {
     "auth0/auth0-php": "~5.0"
   },
