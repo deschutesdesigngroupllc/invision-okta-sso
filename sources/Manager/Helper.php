@@ -2,8 +2,12 @@
 
 namespace IPS\auth0\Manager;
 
-use Auth0\SDK\JWTVerifier;
-use Firebase\JWT\JWT;
+/* To prevent PHP errors (extending class does not exist) revealing path */
+if ( !\defined( '\IPS\SUITE_UNIQUE_KEY' ) )
+{
+    header( ( isset( $_SERVER['SERVER_PROTOCOL'] ) ? $_SERVER['SERVER_PROTOCOL'] : 'HTTP/1.0' ) . ' 403 Forbidden' );
+    exit;
+}
 
 class _Helper
 {
@@ -13,65 +17,6 @@ class _Helper
      * _Helper constructor.
      */
     public function __construct() {}
-
-    /**
-     * Decode ID Token
-     *
-     * Decodes a give Id token
-     *
-     * @param $idToken  The ID token needing decoding
-     *
-     * @return array
-     * @throws \Auth0\SDK\Exception\CoreException
-     * @throws \Auth0\SDK\Exception\InvalidTokenException
-     */
-    public static function decodeIdToken( $idToken = NULL )
-    {
-        // If we have an id token
-        if ( $idToken )
-        {
-            // Set our approved token issuers
-            $domain = \IPS\Http\Url::external( \IPS\auth0\Manager\Configuration::i()->domain );
-            $domain = $domain->setScheme( 'https' );
-            $domain = $domain->setPath( '/' );
-            $issuer = array( $domain->__toString() );
-
-            // Create jwt verifying object
-            $jwtVerifier = new JWTVerifier([
-                'valid_audiences' => [ \IPS\auth0\Manager\Configuration::i()->loginHandler->settings['client_id'] ],
-                'supported_algs' => [ \IPS\auth0\Manager\Configuration::i()->loginHandler->settings['auth0_jwt_signing_signature'] ],
-                'authorized_iss' => $issuer,
-                'client_secret' => \IPS\auth0\Manager\Configuration::i()->loginHandler->settings['client_secret'],
-                'secret_base64_encoded' => \IPS\auth0\Manager\Configuration::i()->loginHandler->settings['auth0_client_secret_base64']
-            ]);
-
-            // Add some leeway to prevent invalid id token errors
-            JWT::$leeway = 120; // seconds
-
-            // Return the decoded if token
-            return (array) $jwtVerifier->verifyAndDecode( $idToken );
-        }
-
-        // Return nothing
-        return NULL;
-    }
-
-    /**
-     * Send Verification Email
-     *
-     * Sends a verification email to the specified User ID
-     *
-     * @param null $userId
-     */
-    public static function sendVerificationEmail( $userId = NULL )
-    {
-        // Make sure we have a user id
-        if ( $userId )
-        {
-            // Send verification email
-            \IPS\auth0\Manager\Configuration::i()->management->jobs->sendVerificationEmail( $userId );
-        }
-    }
 
     /**
      * Update User Data
@@ -89,7 +34,7 @@ class _Helper
             $userId = \IPS\auth0\Manager\Configuration::i()->loginHandler->userId( $member );
 
             // If we are overriding the data
-            if ( \IPS\Settings::i()->auth0_settings_sync_profile_overwrite )
+            if ( \IPS\auth0\Manager\Configuration::i()->loginHandler->settings['auth0_api_sync_users_overwrite'] )
             {
                 // First perform an erase operation
                 \IPS\auth0\Manager\Configuration::i()->management->users->update( $userId, array( 'user_metadata' => NULL, 'app_metadata' => NULL ) );

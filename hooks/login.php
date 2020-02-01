@@ -15,14 +15,7 @@ class auth0_hook_login extends _HOOK_CLASS_
 	 */
 	protected function manage()
 	{
-	    // Check if we have an error in the oauth flow
-        if ( isset( \IPS\Request::i()->error ) AND \IPS\Request::i()->error != NULL )
-        {
-            // Redirect to our error page
-            \IPS\Output::i()->redirect( \IPS\Http\Url::internal( 'app=auth0&module=system&controller=login&do=error', 'front', 'auth0_error' )->setQueryString( array( 'error' => \IPS\Request::i()->error, 'error_description' =>  \IPS\Request::i()->error_description ) ) );
-        }
-
-        // Continue the login flow
-		return parent::manage();
+	    // Redirect to login page
+        \IPS\Output::i()->redirect( \IPS\Http\Url::internal( 'app=auth0&module=system&controller=login', 'front', 'auth0_login' ) );
 	}
 }

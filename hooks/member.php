@@ -19,7 +19,7 @@ class auth0_hook_member extends _HOOK_CLASS_
 		$return = parent::profileSync();
 
         // If we are updating profile information
-        if ( \IPS\Settings::i()->auth0_settings_sync_profile_information )
+        if ( \IPS\auth0\Manager\Configuration::i()->loginHandler->settings['auth0_api_sync_users'] )
         {
             // Update the user's data
             \IPS\auth0\Manager\Helper::updateUserData( $this );

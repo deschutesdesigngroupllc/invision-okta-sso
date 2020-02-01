@@ -1,1 +1,34 @@
-[]
+{
+    "loginHandlers": {
+        "type": "C",
+        "class": "\\IPS\\Login\\Handler"
+    },
+    "loginMethod": {
+        "type": "C",
+        "class": "\\IPS\\Login"
+    },
+    "register": {
+        "type": "C",
+        "class": "\\IPS\\core\\modules\\front\\system\\register"
+    },
+    "userBar": {
+        "type": "S",
+        "class": "\\IPS\\Theme\\class_core_front_global"
+    },
+    "profileField": {
+        "type": "C",
+        "class": "\\IPS\\core\\ProfileFields\\Field"
+    },
+    "profileGroup": {
+        "type": "C",
+        "class": "\\IPS\\core\\ProfileFields\\Group"
+    },
+    "member": {
+        "type": "C",
+        "class": "\\IPS\\Member"
+    },
+    "login": {
+        "type": "C",
+        "class": "\\IPS\\core\\modules\\front\\system\\login"
+    }
+}

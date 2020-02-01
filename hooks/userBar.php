@@ -18,7 +18,7 @@ public static function hookData() {
     array (
       'selector' => '#elUserSignIn',
       'type' => 'replace',
-      'content' => '<a href="{url=\'app=auth0&module=system&controller=login\' seoTemplate=\'auth0_login\'}" id="elUserSignIn">{lang="sign_in"}  <i class="fa fa-caret-down"></i>
+      'content' => '<a href="{url=\'app=auth0&module=system&controller=login\'}" id="elUserSignIn">{lang="sign_in"}  <i class="fa fa-caret-down"></i>
 </a>',
     ),
   ),

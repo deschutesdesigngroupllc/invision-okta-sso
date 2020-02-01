@@ -15,10 +15,7 @@ class auth0_hook_register extends _HOOK_CLASS_
 	 */
 	protected function manage()
 	{
-	    // Generate a new login handler
-        $login = new \IPS\Login( \IPS\Http\Url::internal( "app=core&module=system&controller=login", 'front', 'login' ) );
-
-		// Forward to authorization endpoint
-        \IPS\auth0\Manager\Configuration::i()->auth0()->login( \IPS\auth0\Manager\Configuration::i()->generateState( $login->url ) );
+        // Redirect to login page
+        \IPS\Output::i()->redirect( \IPS\Http\Url::internal( 'app=auth0&module=system&controller=login', 'front', 'auth0_login' ) );
     }
 }

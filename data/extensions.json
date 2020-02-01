@@ -1,0 +1,7 @@
+{
+    "core": {
+        "MemberSync": {
+            "MemberSync": "IPS\\auth0\\extensions\\core\\MemberSync\\MemberSync"
+        }
+    }
+}

@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @brief		Member Sync
  * @author		<a href='https://www.invisioncommunity.com'>Invision Power Services, Inc.</a>
@@ -11,10 +12,9 @@
 
 namespace IPS\auth0\extensions\core\MemberSync;
 
-/* To prevent PHP errors (extending class does not exist) revealing path */
-
 use GuzzleHttp\Exception\ClientException;
 
+/* To prevent PHP errors (extending class does not exist) revealing path */
 if ( !\defined( '\IPS\SUITE_UNIQUE_KEY' ) )
 {
 	header( ( isset( $_SERVER['SERVER_PROTOCOL'] ) ? $_SERVER['SERVER_PROTOCOL'] : 'HTTP/1.0' ) . ' 403 Forbidden' );
@@ -81,7 +81,7 @@ class _MemberSync
 	public function onProfileUpdate( $member, $changes )
 	{
 	    // If syncing display name
-        if ( \IPS\Settings::i()->auth0_settings_sync_profile_information AND !empty( $changes ) )
+        if ( \IPS\auth0\Manager\Configuration::i()->loginHandler->settings['auth0_api_sync_users'] AND !empty( $changes ) )
         {
             // Update the users data
             \IPS\auth0\Manager\Helper::updateUserData( $member );
@@ -131,7 +131,7 @@ class _MemberSync
 	public function onDelete( $member )
 	{
 	    //If updating with Auth0
-        if ( \IPS\Settings::i()->auth0_settings_sync_delete )
+        if ( \IPS\auth0\Manager\Configuration::i()->loginHandler->settings['auth0_api_delete_users'] )
         {
             // Try and get their login link
             try

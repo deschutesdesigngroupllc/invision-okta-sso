@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @brief		Auth0 Single Sign-On Integration Application Class
  * @author		<a href='https://www.deschutesdesigngroup.com'>Deschutes Design Group LLC</a>
@@ -18,13 +19,5 @@ require_once \IPS\ROOT_PATH . '/applications/auth0/interface/vendor/autoload.php
  */
 class _Application extends \IPS\Application
 {
-    /**
-     * Init
-     *
-     * @return	void
-     */
-    public function init()
-    {
 
-    }
 }

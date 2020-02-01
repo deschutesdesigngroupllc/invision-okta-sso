@@ -4,6 +4,8 @@ namespace IPS\auth0\modules\front\system;
 
 use Auth0\SDK\Exception\CoreException;
 use Auth0\SDK\Exception\InvalidTokenException;
+use Jumbojett\OpenIDConnectClient;
+use Jumbojett\OpenIDConnectClientException;
 
 if ( !\defined( '\IPS\SUITE_UNIQUE_KEY' ) )
 {
@@ -16,158 +18,119 @@ if ( !\defined( '\IPS\SUITE_UNIQUE_KEY' ) )
  */
 class _login extends \IPS\Dispatcher\Controller
 {
-	/**
-	 * Execute
-	 *
-	 * @return	void
-	 */
-	public function execute()
-	{
-		// Call parent
-		parent::execute();
-	}
-
-	/**
+    /**
 	 * Start Authentication Process
 	 *
 	 * @return	void
 	 */
 	protected function manage()
 	{
-        // Don't cache for awhile so sessions work
+        // Do not cached version of this page
         \IPS\Request::i()->setCookie( 'noCache', 1 );
 
-        // Set our session location
-        \IPS\Session::i()->setLocation( \IPS\Http\Url::internal( 'app=core&module=system&controller=login', NULL, 'login' ), array(), 'loc_logging_in' );
+        // Set session login
+        \IPS\Session::i()->setLocation( \IPS\Http\Url::internal( 'app=auth0&module=system&controller=login', 'front', 'auth0_login' ), array(), 'loc_logging_in' );
 
-        // Redirect to login page telling it to process the login with our custom login handler
-        \IPS\Output::i()->redirect( \IPS\Http\Url::internal( 'app=core&module=system&controller=login', 'front', 'login' )->setQueryString( array(
-            'csrfKey' => \IPS\Session::i()->csrfKey,
-            '_processLogin' => \IPS\auth0\Manager\Configuration::i()->loginHandler->id,
-            'ref' => base64_encode( \IPS\Request::i()->referrer( FALSE, FALSE ) ?: \IPS\Http\Url::internal( '' ) ) ) ) , '', 303 );
+        // Redirect to login page
+        \IPS\Output::i()->redirect( \IPS\Http\Url::internal( 'app=auth0&module=system&controller=login&do=start', 'front', 'auth0_start' ) );
 	}
 
     /**
-     * Link Accounts
+     * Login
      *
-     * Presented when a member is trying to login when a login
-     * link already exists for the member.
-     */
-	protected function link()
-    {
-        // Make sure we have details
-        if ( !isset( $_SESSION['auth0_access_token'] ) OR !isset( $_SESSION['auth0_link_member'] ) )
-        {
-            // Redirect back to home page
-            \IPS\Output::i()->redirect( \IPS\Http\Url::internal( '' ) );
-        }
-
-        // Try and load our member were trying to link to
-        $member = \IPS\Member::load( $_SESSION['auth0_link_member'] );
-
-        // Make sure we have a member
-        if ( !$member->member_id )
-        {
-            // Throw error
-            \IPS\Log::log( print_r( $member, TRUE ), 'auth0' );
-
-            // Throw error
-            $error = new \Exception( \IPS\Member::loggedIn()->language()->addToStack( 'auth0_error_member_not_found_link' ) );
-        }
-
-        // Decode our token
-        try
-        {
-            // Decode the token
-            $accessToken = json_decode( $_SESSION['auth0_access_token'], TRUE );
-            $tokenDecoded = \IPS\auth0\Manager\Helper::decodeIdToken( $accessToken['id_token'] );
-        }
-
-        // Catch any core exceptions
-        catch ( CoreException $exception )
-        {
-            // Throw error
-            $error = new \Exception( \IPS\Member::loggedIn()->language()->addToStack( 'auth0_error_invalid_token' ) );
-        }
-
-        // Catch invalid token exceptions
-        catch ( InvalidTokenException $exception )
-        {
-            // Throw error
-            $error = new \Exception( \IPS\Member::loggedIn()->language()->addToStack( 'auth0_error_invalid_token' ) );
-        }
-
-        // Create a form to handle the link
-        $form = new \IPS\Helpers\Form;
-
-        // Add some hidden values
-        $form->hiddenValues['_processLogin'] = \IPS\auth0\Manager\Configuration::i()->loginHandler->id;
-
-        // Set up form properties
-        $form->class = 'ipsForm_fullWidth';
-
-        // Add buttons
-        $form->actionButtons = array();
-        $form->addButton( 'auth0_link_accounts', 'submit', NULL, 'ipsButton ipsButton_primary ipsSpacer_top' );
-
-        // If the form has been submitted
-        if ( $values = $form->values() )
-        {
-            // Complete the link
-            \IPS\auth0\Manager\Configuration::i()->loginHandler->completeLink( $member, $accessToken );
-
-            // Get a destination to redirect to
-            $destination = \IPS\Request::i()->referrer( FALSE, TRUE ) ?: \IPS\Http\Url::internal( '' );
-
-            // Login success
-            $success = new \IPS\Login\Success( $member, \IPS\auth0\Manager\Configuration::i()->loginHandler );
-            $success->process();
-
-            // Redirect to destination
-            \IPS\Output::i()->redirect( $destination->setQueryString( '_fromLogin', 1 ) );
-        }
-
-        // Present linking screen
-        \IPS\Output::i()->bodyClasses[] = 'ipsLayout_minimal';
-        \IPS\Output::i()->sidebar['enabled'] = FALSE;
-        \IPS\Output::i()->pageCaching = FALSE;
-        \IPS\Output::i()->title = \IPS\Member::loggedIn()->language()->addToStack('login');
-        \IPS\Output::i()->output = \IPS\Theme::i()->getTemplate( 'system' )->link( $member, $tokenDecoded['picture'], $form, $error );
-    }
-
-    /**
-     * Verify Account
+     * Perform OIDC Authorization Code Flow
      *
-     * Presented when a member still needs to verify their email.
+     * @throws \Jumbojett\OpenIDConnectClientException
      */
-    protected function verify()
+	protected function start()
     {
-        // Make sure we have details
-        if ( !isset( $_SESSION['auth0_user_id'] ) )
+        // Get our login handler
+        $handler = \IPS\auth0\Manager\Configuration::i()->loginHandler;
+
+        // If we dont have a handler enabled
+        if ( $handler AND $handler->enabled )
         {
-            // Redirect back to home page
-            \IPS\Output::i()->redirect( \IPS\Http\Url::internal( '' ) );
+            // Get our auth0 domain
+            $domain = \IPS\Http\Url::external( $handler->settings['auth0_domain'] );
+            $domain = $domain->setScheme( 'https' );
+            $domain = $domain->setPath( '/' );
+
+            // Try and authenticate
+            try
+            {
+                // Start authentication flow
+                $oidc = new OpenIDConnectClient( $domain->__toString(), $handler->settings['auth0_client_id'], $handler->settings['auth0_client_secret'] );
+                $oidc->addScope( array( 'profile', 'email', 'openid' ) );
+                $oidc->redirectURL = \IPS\Http\Url::internal( 'app=auth0&module=system&controller=login&do=start', 'front' )->__toString();
+                $oidc->authenticate();
+
+                // Get the email
+                $email = $oidc->requestUserInfo( 'email' );
+
+                // Check if we have someone logged in already
+                if ( \IPS\Member::loggedIn()->member_id )
+                {
+                    // Log them out
+                    \IPS\Login::logout();
+                }
+
+                // Try and load the member
+                $member = \IPS\Member::load( $email, 'email' );
+
+                // We don't have a member with that ID
+                if ( !$member->member_id )
+                {
+                    // Try and create an account
+                    try
+                    {
+                        // Create an account
+                        $member = $handler->createAccount( NULL, $email );
+
+                        // Login the member
+                        \IPS\Session::i()->setMember( $member );
+
+                        // Forward to the completion page
+                        \IPS\Output::i()->redirect( \IPS\Http\Url::internal( 'app=core&module=system&controller=register&do=complete' ) );
+                    }
+
+                    // Unable to create account
+                    catch ( \IPS\Login\Exception $exception )
+                    {
+                        // Log the exception
+                        \IPS\Log::log( $exception, 'auth0' );
+
+                        // Redirect to error page
+                        \IPS\Output::i()->redirect( \IPS\Http\Url::internal( 'app=auth0&module=system&controller=login&do=error', 'front', 'auth0_error' )->setQueryString( array( 'code' => $exception->getCode(), 'description' => $exception->getMessage() ) ) );
+                    }
+                }
+
+                // We have a member
+                {
+                    // Log our user in
+                    \IPS\Session::i()->setMember( $member );
+                }
+
+                // Redirect to previous page
+                \IPS\Output::i()->redirect( \IPS\Http\Url::internal( '' )->setQueryString( '_fromLogin', 1 ) );
+            }
+
+            // Catch our errors
+            catch ( OpenIDConnectClientException $exception )
+            {
+                // Log the exception
+                \IPS\Log::log( $exception, 'auth0' );
+
+                // Redirect to error page
+                \IPS\Output::i()->redirect( \IPS\Http\Url::internal( 'app=auth0&module=system&controller=login&do=error', 'front', 'auth0_error' )->setQueryString( array( 'code' => $exception->getCode(), 'description' => $exception->getMessage() ) ) );
+            }
         }
 
-        // If resending verification email
-        if ( \IPS\Request::i()->resend )
+        // No handler or its not enabled
+        else
         {
-            // Resend verification email
-            \IPS\auth0\Manager\Helper::sendVerificationEmail( $_SESSION['auth0_user_id'] );
-
-            // Unset cookie
-            \IPS\Request::i()->setCookie( 'auth0_verify', NULL );
-
-            // Redirect back to page
-            \IPS\Output::i()->redirect( \IPS\Http\Url::internal( 'app=auth0&module=system&controller=login&do=verify', 'front', 'auth0_verify' ), 'auth0_message_verify_resend' );
+            // Redirect to error page
+            \IPS\Output::i()->redirect( \IPS\Http\Url::internal( 'app=auth0&module=system&controller=login&do=error', 'front', 'auth0_error' )->setQueryString( array( 'code' => '1', 'description' => 'auth0_error_login_handler_disabled' ) ) );
         }
-
-        // Present linking screen
-        \IPS\Output::i()->bodyClasses[] = 'ipsLayout_minimal';
-        \IPS\Output::i()->sidebar['enabled'] = FALSE;
-        \IPS\Output::i()->pageCaching = FALSE;
-        \IPS\Output::i()->title = \IPS\Member::loggedIn()->language()->addToStack('login');
-        \IPS\Output::i()->output = \IPS\Theme::i()->getTemplate( 'system' )->verify( \IPS\auth0\Manager\Configuration::i()->loginHandler );
     }
 
     /**
@@ -184,6 +147,6 @@ class _login extends \IPS\Dispatcher\Controller
         \IPS\Output::i()->sidebar['enabled'] = FALSE;
         \IPS\Output::i()->pageCaching = FALSE;
         \IPS\Output::i()->title = \IPS\Member::loggedIn()->language()->addToStack( 'auth0_error' );
-        \IPS\Output::i()->output = \IPS\Theme::i()->getTemplate( 'system' )->error( \IPS\Request::i()->error, \IPS\Request::i()->error_description );
+        \IPS\Output::i()->output = \IPS\Theme::i()->getTemplate( 'system' )->error( \IPS\Request::i()->code, \IPS\Request::i()->description );
     }
 }
