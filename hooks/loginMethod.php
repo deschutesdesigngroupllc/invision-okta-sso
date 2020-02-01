@@ -24,8 +24,8 @@ class auth0_hook_loginMethod extends _HOOK_CLASS_
         {
             // Create a redirect url to auth0
             $logout = \IPS\Http\Url::external( 'https://' . \IPS\auth0\Manager\Configuration::i()->domain . '/v2/logout' )->setQueryString( array(
-                'client_id' => 'UX0pBAeE09YrWMvANudjhiCnFn4ed5JQ',
-                'returnTo' => \IPS\Http\Url::internal( '' )
+                'client_id' => \IPS\auth0\Manager\Configuration::i()->loginHandler->settings['auth0_client_id'],
+                'returnTo' => \IPS\Http\Url::external( \IPS\auth0\Manager\Configuration::i()->loginHandler->settings['auth0_logout_redirect'] )
             ) );
 
             // Redirect to auth0
