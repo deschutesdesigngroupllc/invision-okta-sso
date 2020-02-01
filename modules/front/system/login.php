@@ -86,9 +86,6 @@ class _login extends \IPS\Dispatcher\Controller
                         // Create an account
                         $member = $handler->createAccount( NULL, $email );
 
-                        // Login the member
-                        \IPS\Session::i()->setMember( $member );
-
                         // Forward to the completion page
                         \IPS\Output::i()->redirect( \IPS\Http\Url::internal( 'app=core&module=system&controller=register&do=complete' ) );
                     }
@@ -104,11 +101,9 @@ class _login extends \IPS\Dispatcher\Controller
                     }
                 }
 
-                // We have a member
-                {
-                    // Log our user in
-                    \IPS\Session::i()->setMember( $member );
-                }
+                // Create login success method
+                $success = new \IPS\Login\Success( $member, $handler, FALSE, FALSE );
+                $success->process();
 
                 // Redirect to previous page
                 \IPS\Output::i()->redirect( \IPS\Http\Url::internal( '' )->setQueryString( '_fromLogin', 1 ) );
