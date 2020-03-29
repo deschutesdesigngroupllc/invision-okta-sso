@@ -2,8 +2,6 @@
 
 namespace IPS\auth0\modules\front\system;
 
-use Auth0\SDK\Exception\CoreException;
-use Auth0\SDK\Exception\InvalidTokenException;
 use Jumbojett\OpenIDConnectClient;
 use Jumbojett\OpenIDConnectClientException;
 
@@ -14,7 +12,7 @@ if ( !\defined( '\IPS\SUITE_UNIQUE_KEY' ) )
 }
 
 /**
- * login
+ * Login
  */
 class _login extends \IPS\Dispatcher\Controller
 {
@@ -123,6 +121,9 @@ class _login extends \IPS\Dispatcher\Controller
         // No handler or its not enabled
         else
         {
+            // Log the exception
+            \IPS\Log::log( 'auth0_error_login_handler_disabled', 'auth0' );
+
             // Redirect to error page
             \IPS\Output::i()->redirect( \IPS\Http\Url::internal( 'app=auth0&module=system&controller=login&do=error', 'front', 'auth0_error' )->setQueryString( array( 'code' => '1', 'description' => 'auth0_error_login_handler_disabled' ) ) );
         }

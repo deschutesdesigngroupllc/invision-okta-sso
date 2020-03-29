@@ -9,28 +9,12 @@ if ( !\defined( '\IPS\SUITE_UNIQUE_KEY' ) )
     exit;
 }
 
-class _Auth0 extends \IPS\Login\Handler
+class _Auth0 extends \IPS\Login\Handler\OAuth2
 {
     /**
      * @brief    Can we have multiple instances of this handler?
      */
     public static $allowMultiple = FALSE;
-
-    /**
-     * Create an account from login - checks registration is enabled, the name/email doesn't already exists and calls the spam service
-     *
-     * @param string $name             The desired username. If not provided, not allowed, or another existing user has this name, it will be left blank and the user prompted to provide it.
-     * @param string $email            The user's email address. If it matches an existing account, an \IPS\Login\Exception object will be thrown so the user can be prompted to link those accounts. If not provided, it will be left blank and the user prompted to provide it.
-     * @param bool $allowCreateAccount If an account can be created
-     *
-     * @return    \IPS\Member
-     * @throws    \IPS\Login\Exception    If email address matches (\IPS\Login\Exception::MERGE_SOCIAL_ACCOUNT), registration is disabled (IPS\Login\Exception::REGISTRATION_DISABLED) or the spam service denies registration (\IPS\Login\Exception::REGISTRATION_DENIED_BY_SPAM_SERVICE)
-     */
-    public function createAccount( $name, $email )
-    {
-        // Call parent
-        parent::createAccount( $name, $email );
-    }
 
     /**
      * Get title
@@ -43,6 +27,39 @@ class _Auth0 extends \IPS\Login\Handler
         return 'auth0_login_handler';
     }
 
+	/**
+	 * Get the button color
+	 *
+	 * @return	string
+	 */
+	public function buttonColor()
+	{
+		// Button collor
+		return '#4285F4';
+	}
+
+	/**
+	 * Get the button icon
+	 *
+	 * @return	string
+	 */
+	public function buttonIcon()
+	{
+		// Button icon
+		return 'server';
+	}
+
+	/**
+	 * Get button text
+	 *
+	 * @return	string
+	 */
+	public function buttonText()
+	{
+		// Return the button text
+		return 'auth0_login_handler';
+	}
+
     /**
      * Get type
      *
@@ -51,19 +68,64 @@ class _Auth0 extends \IPS\Login\Handler
     public function type()
     {
         // Return the login handler type
-        return \IPS\Login::TYPE_USERNAME_PASSWORD;
+        return \IPS\Login::TYPE_BUTTON;
     }
 
-    /**
-     * Should the username/password form ask for username or email address?
-     *
-     * @return	array
-     */
-    public function authType()
-    {
-        // Just email
-        return \IPS\Login::AUTH_TYPE_EMAIL;
-    }
+	/**
+	 * Grant Type
+	 *
+	 * @return	string
+	 */
+	protected function grantType()
+	{
+		// Return the authorization grant type
+		return 'authorization_code';
+	}
+
+	/**
+	 * Authorization Endpoint
+	 *
+	 * @param	\IPS\Login	$login	The login object
+	 * @return	\IPS\Http\Url
+	 */
+	protected function authorizationEndpoint( \IPS\Login $login )
+	{
+		// Get the saved auth endpoint
+		$domain = \IPS\Http\Url::external( $this->settings['auth0_domain'] );
+		$domain = $domain->setScheme( 'https' );
+		$domain = $domain->setPath( '/authorize' );
+
+		// Return the authorization endpoint
+		return \IPS\Http\Url::external( $domain->__toString() );
+	}
+
+	/**
+	 * Token Endpoint
+	 *
+	 * @return	\IPS\Http\Url
+	 */
+	protected function tokenEndpoint()
+	{
+		// Get the saved auth endpoint
+		$domain = \IPS\Http\Url::external( $this->settings['auth0_domain'] );
+		$domain = $domain->setScheme( 'https' );
+		$domain = $domain->setPath( '/token' );
+
+		//  Return the token endpoint
+		return \IPS\Http\Url::external( $domain->__toString() );
+	}
+
+	/**
+	 * Get authenticated user's identifier (may not be a number)
+	 *
+	 * @param	string	$accessToken	Access Token
+	 * @return	string
+	 */
+	protected function authenticatedUserId( $accessToken )
+	{
+		// Return the user data
+		return $this->_userData( $accessToken )['sub'];
+	}
 
     /**
      * ACP Settings Form
@@ -75,10 +137,10 @@ class _Auth0 extends \IPS\Login\Handler
      */
     public function acpForm()
     {
-        // Create our return array
-        $return = array();
+    	// Get parent form
+	    echo "<pre>"; print_r(parent::acpForm()); exit;
 
-        // Add the auth0 header
+    	// Add the auth0 header
         $return[] = array( 'login_handler_oauth_settings', \IPS\Member::loggedIn()->language()->addToStack( 'auth0_login_handler_info', FALSE, array( 'sprintf' => array( \IPS\Http\Url::internal( 'app=auth0&module=system&controller=login&do=start', 'front' )->__toString() ) ) ) );
 
         // Add the auth0 header
