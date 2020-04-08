@@ -1,10 +1,10 @@
 {
-  "name": "deschutesdesigngroupllc/auth0-sso-ipb",
+  "name": "deschutesdesigngroupllc/oidc-sso-ipb",
   "description": "A plug and play Single Sign-On (SSO) application for Invision Power Board powered by Auth0.",
   "keywords": [
     "ipb",
     "sso",
-    "auth0"
+    "oidc"
   ],
   "authors": [
     {
@@ -16,9 +16,8 @@
   ],
   "homepage": "https://www.deschutesdesigngroup.com/",
   "require": {
-    "auth0/auth0-php": "~5.0",
-    "jumbojett/openid-connect-php": "^0.8.0"
-
+    "jumbojett/openid-connect-php": "^0.8.0",
+    "guzzlehttp/guzzle" : "^6"
   },
   "config": {
     "vendor-dir": "interface/vendor"

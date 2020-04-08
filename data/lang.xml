@@ -1,88 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <language>
- <app key="auth0" version="10000">
-  <word key="__app_auth0" js="0">Auth0 Single Sign-On Integration</word>
-  <word key="module__auth0_system" js="0">System</word>
-  <word key="r__users" js="0">Users</word>
-  <word key="r__users_manage" js="0">Can manage user settings?</word>
-  <word key="r__config" js="0">Configuration</word>
-  <word key="r__config_manage" js="0">Can manage configuration settings?</word>
-  <word key="auth0_login" js="0">Login with Auth0</word>
-  <word key="auth0_login_success" js="0">You have successfully logged in!</word>
-  <word key="auth0_login_handler" js="0">Auth0 Single Sign-On Integration</word>
-  <word key="auth0_login_handler_settings" js="0">Auth0 Single Sign-On Settings</word>
-  <word key="auth0_login_handler_settings_message" js="0">Once you've created your application in Auth0, enter the credentials here. If you are using a custom domain, make sure to use that instead of the Auth0 provided domain.</word>
-  <word key="auth0_login_handler_info" js="0"><![CDATA[The Redirect URI to use is <code>%s</code>]]></word>
-  <word key="auth0_domain" js="0">Application Domain</word>
-  <word key="auth0_domain_desc" js="0">Can be obtained from your Auth0 application settings.</word>
-  <word key="auth0_client_id" js="0">Client ID</word>
-  <word key="auth0_client_id_desc" js="0">Your Auth0 application Client ID found in the application settings.</word>
-  <word key="auth0_client_secret" js="0">Client Secret</word>
-  <word key="auth0_client_secret_desc" js="0">Your Auth0 application Client Secret found in the application settings.</word>
-  <word key="auth0_custom_domain" js="0">Custom Domain</word>
-  <word key="auth0_custom_domain_desc" js="0">If you are using a custom domain, enter it here. Further information on using custom domains can be found here.</word>
-  <word key="auth0_logout_redirect" js="0">Logout Redirect</word>
-  <word key="auth0_logout_redirect_desc" js="0">Where should Auth0 redirect a user after logout? Must be set in Auth0 Application Allowed Logout URLs field within the Auth0 dashboard.</word>
-  <word key="auth0_full_logout" js="0">Full Logout</word>
-  <word key="auth0_full_logout_desc" js="0">Logout of Auth0 when a user logs out of Invision Power Board locally.</word>
-  <word key="auth0_jwt_signing_signature" js="0">JWT Signature Algorithm</word>
-  <word key="auth0_jwt_signing_signature_desc" js="0">Choose the algorithm used to sign the JsonWebToken. This settings can be found in the Advanced Settings of your Auth0 Application.</word>
-  <word key="auth0_client_secret_base64" js="0">Client Secret Base64 Encoded</word>
-  <word key="auth0_client_secret_base64_desc" js="0">Enable this if your Client Secret is base64 encoded. This information is found below the Client Secret field in the Auth0 dashboard.</word>
-  <word key="menutab__auth0_icon" js="0">sign-in</word>
-  <word key="menutab__auth0" js="0">Auth0 SSO</word>
-  <word key="menu__auth0_settings" js="0">Configuration</word>
-  <word key="menu__auth0_settings_config" js="0">API Access</word>
-  <word key="menu__auth0_settings_settings" js="0">Settings</word>
-  <word key="menu__auth0_settings_handler" js="0">Login Handler</word>
-  <word key="menu__auth0_support" js="0">Support</word>
-  <word key="menu__auth0_support_support" js="0">Customer Support</word>
-  <word key="menu__auth0_support_support_forums" js="0">Community Forums</word>
-  <word key="menu__auth0_support_support_auth0" js="0">Auth0 Documentation</word>
-  <word key="auth0_api_header" js="0">Authentication and Management API Access Settings</word>
-  <word key="auth0_api_message" js="0">Within Auth0, a Machine-to-Machine application will need to be created to allow API access. Once created, enter the applications credentials below. These credentials are separate from your login application.</word>
-  <word key="auth0_api_client_id" js="0">API Client ID</word>
-  <word key="auth0_api_client_id_desc" js="0">Your machine-to-machine Client ID found in the application settings.</word>
-  <word key="auth0_api_client_secret" js="0">API Client Secret</word>
-  <word key="auth0_api_client_secret_desc" js="0">Your machine-to-machine Client Secret found in the application settings.</word>
-  <word key="auth0_api_identifier" js="0">API Identifier</word>
-  <word key="auth0_api_identifier_desc" js="0">Your machine-to-machine API Identifier found in the application settings.</word>
-  <word key="auth0_api_sync_users" js="0">Sync Profile Data</word>
-  <word key="auth0_api_sync_users_desc" js="0">Sync the user's profile data with Auth0. The data will be set as the user's metadata. The information can then be retrieved by other applications that use Auth0 for authentication and authorization.</word>
-  <word key="auth0_api_sync_users_overwrite" js="0">Overwrite Profile Data</word>
-  <word key="auth0_api_sync_users_overwrite_desc" js="0">When syncing profile data in a multi-application scenario, typically new data is merged with the old metadata. This prevents one application from overwriting user data that was saved by another application. You can override this behavior and force each profile sync to save all new data and erase what was previously saved.</word>
-  <word key="auth0_api_delete_users" js="0">Delete User</word>
-  <word key="auth0_api_delete_users_desc" js="0">Delete the user from Auth0 when the member is deleted locally.</word>
-  <word key="auth0_settings_custom_profile_fields" js="0">Custom Profile Fields</word>
-  <word key="auth0_message_users_synced" js="0">All users have been synced with Auth0</word>
-  <word key="auth0_message_discrepancies" js="0">There are %s member(s) that do not have accounts in Auth0.</word>
-  <word key="auth0_message_no_discrepancies" js="0">All members have been imported into Auth0.</word>
-  <word key="auth0_message_verify_title" js="0">Email Not Verified</word>
-  <word key="auth0_message_verify_message" js="0">Your email has not been verified yet. Before you can login, please verify your email.</word>
-  <word key="auth0_message_verify_button" js="0">Resend Verification Email</word>
-  <word key="auth0_message_verify_resend" js="0">Your verification email has been sent.</word>
-  <word key="auth0_link_accounts" js="0">Link Accounts</word>
-  <word key="auth0_link_accounts_message" js="0">Below are the incoming user credentials supplied by login service.</word>
-  <word key="auth0_link_id" js="0">User Identifier</word>
-  <word key="auth0_link_email" js="0">Email</word>
-  <word key="auth0_error" js="0">Error</word>
-  <word key="auth0_error_no_id_token" js="0">No ID token was returned with the OAuth authorization flow. Please contact your system administrator for more assistance.</word>
-  <word key="auth0_error_no_remote_id" js="0">No user ID was found in your ID token. Please contact your system administrator for more assistance.</word>
-  <word key="auth0_error_no_email" js="0">No email was found in your ID token. Please contact your system administrator for more assistance.</word>
-  <word key="auth0_error_member_not_found_link" js="0">Unable to find the member your account is linked with.</word>
-  <word key="auth0_error_invalid_token" js="0">The ID token associated with your account is invalid.</word>
-  <word key="auth0_error_token_not_found" js="0">Unable to locate the ID token associated with your account.</word>
-  <word key="auth0_error_title" js="0">Oops, there's been an error!</word>
-  <word key="auth0_error_message" js="0">If this error continues to happen, please contact one our administrators for additional assistance.</word>
-  <word key="auth0_error_try_again" js="0">Try Again</word>
-  <word key="auth0_error_login_handler_disabled" js="0">The Auth0 Login Handler has not been created or it is not enabled. Please enable the Login Handler to continue.</word>
-  <word key="memberACPProfileTitle_auth0_MemberACPProfileTab" js="0">Auth0 Account</word>
-  <word key="auth0_member_button_disassociate" js="0">Disassociate Account</word>
-  <word key="auth0_member_button_user_metadata" js="0">View User Metadata</word>
-  <word key="auth0_member_button_app_metadata" js="0">View App Metadata</word>
-  <word key="auth0_pfield_settings" js="0">Auth0 Settings</word>
-  <word key="auth0_pfield_key" js="0">User Metadata Key</word>
-  <word key="auth0_pfield_key_desc" js="0">If you choose to sync user data with Auth0, this will be the key the data is saved under within the user's metadata.</word>
-  <word key="auth0_member_button_disassociate_confirm" js="1">Are you sure you want to disassociate this account?</word>
+ <app key="oidc" version="10000">
+  <word key="__app_oidc" js="0">OIDC Sign-On Integration</word>
+  <word key="module__oidc_system" js="0">System</word>
+  <word key="oidc_login" js="0">Login with OIDC</word>
+  <word key="oidc_login_success" js="0">You have successfully logged in!</word>
+  <word key="oidc_login_handler" js="0">OIDC Single Sign-On Integration</word>
+  <word key="oidc_login_handler_settings" js="0">OIDC Single Sign-On Settings</word>
+  <word key="oidc_login_handler_settings_message" js="0">Once you've created your client application in your OIDC provider, enter the credentials here.</word>
+  <word key="oidc_login_handler_info" js="0"><![CDATA[The Redirect URI to use is <code>%s</code>]]></word>
+  <word key="oidc_provider" js="0">Provider</word>
+  <word key="oidc_provider_desc" js="0">Also known as the OIDC issuer.</word>
+  <word key="oidc_client_id" js="0">Client ID</word>
+  <word key="oidc_client_id_desc" js="0">Your OIDC Client ID found in your client application settings.</word>
+  <word key="oidc_client_secret" js="0">Client Secret</word>
+  <word key="oidc_client_secret_desc" js="0">Your OIDC Client Secret found in your client application settings.</word>
+  <word key="oidc_error" js="0">Error</word>
+  <word key="oidc_error_no_id_token" js="0">No ID token was returned with the OAuth authorization flow. Please contact your system administrator for more assistance.</word>
+  <word key="oidc_error_no_remote_id" js="0">No user ID was found in your ID token. Please contact your system administrator for more assistance.</word>
+  <word key="oidc_error_no_email" js="0">No email was found in your ID token. Please contact your system administrator for more assistance.</word>
+  <word key="oidc_error_member_not_found_link" js="0">Unable to find the member your account is linked with.</word>
+  <word key="oidc_error_invalid_token" js="0">The ID token associated with your account is invalid.</word>
+  <word key="oidc_error_token_not_found" js="0">Unable to locate the ID token associated with your account.</word>
+  <word key="oidc_error_title" js="0">Oops, there's been an error!</word>
+  <word key="oidc_error_message" js="0">If this error continues to happen, please contact one our administrators for additional assistance.</word>
+  <word key="oidc_error_try_again" js="0">Try Again</word>
+  <word key="oidc_error_login_handler_disabled" js="0">The OIDC Login Handler has not been created or it is not enabled. Please enable the Login Handler to continue.</word>
  </app>
 </language>

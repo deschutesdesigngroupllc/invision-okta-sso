@@ -2,8 +2,8 @@
     "admin": [],
     "front": {
         "system": {
-            "default_controller": "login",
-            "protected": 0
+            "default_controller": "",
+            "protected": false
         }
     }
 }

@@ -6,7 +6,7 @@ if ( !\defined( '\IPS\SUITE_UNIQUE_KEY' ) )
 	exit;
 }
 
-abstract class auth0_hook_loginHandlers extends _HOOK_CLASS_
+abstract class oidc_hook_loginHandlers extends _HOOK_CLASS_
 {
 	/**
 	 * Get all handler classes
@@ -15,13 +15,13 @@ abstract class auth0_hook_loginHandlers extends _HOOK_CLASS_
 	 */
 	static public function handlerClasses()
 	{
-      	// Get parent classes
+		// Get parent classes
 		$classes = parent::handlerClasses();
       
       	// Add our login handler
-        $classes[] = 'IPS\auth0\Login\Handler\Auth0';
+        $classes[] = 'IPS\oidc\Login\Handler\OIDC';
 
       	// Return the login handlers
-      	return $classes;
-	}
+      	return $classes;	
+    }
 }

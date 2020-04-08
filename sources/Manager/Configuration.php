@@ -1,11 +1,6 @@
 <?php
 
-namespace IPS\auth0\Manager;
-
-use Auth0\SDK\API\Authentication;
-use Auth0\SDK\API\Management;
-use Auth0\SDK\Exception\ApiException;
-use GuzzleHttp\Exception\ClientException;
+namespace IPS\oidc\Manager;
 
 /* To prevent PHP errors (extending class does not exist) revealing path */
 if ( !\defined( '\IPS\SUITE_UNIQUE_KEY' ) )
@@ -17,32 +12,18 @@ if ( !\defined( '\IPS\SUITE_UNIQUE_KEY' ) )
 class _Configuration extends \IPS\Patterns\Singleton
 {
     /**
-     * Auth0 Login Handler
+     * OIDC Login Handler
      *
      * @var null
      */
     public $loginHandler = NULL;
 
     /**
-     * Auth0 Domain
+     * OIDC Provider
      *
      * @var |null
      */
-    public $domain = NULL;
-
-    /**
-     * Authentication API
-     *
-     * @var null
-     */
-    public $authentication = NULL;
-
-    /**
-     * Management API
-     *
-     * @var null
-     */
-    public $management = NULL;
+    public $provider = NULL;
 
     /**
      * Constructor
@@ -52,108 +33,75 @@ class _Configuration extends \IPS\Patterns\Singleton
     public function __construct()
     {
         // Find our login handler
-        $this->loginHandler = \IPS\Login\Handler::findMethod( 'IPS\auth0\Login\Handler\Auth0' );
+        $this->loginHandler = \IPS\Login\Handler::findMethod( 'IPS\oidc\Login\Handler\OIDC' );
 
         // Get our domain
-        $this->domain = $this->loginHandler->settings['auth0_domain'];
-
-        // Set up our APIs
-        $this->setUpAuthenticationApi();
-        $this->setUpManagementApi();
+        $this->provider = $this->loginHandler->settings['oidc_provider'];
     }
 
-    /**
-     * Authentication API
-     *
-     * Set ups the authentication API
-     *
-     * @return Authentication|null
-     */
-    protected function setUpAuthenticationApi()
+	/**
+	 * Get the Provider
+	 *
+	 * @return |null
+	 */
+    public function getProvider()
     {
-        // Set up auth API
-        $this->authentication = new Authentication(
-            $this->domain,
-            $this->loginHandler->settings['auth0_client_id'],
-            $this->loginHandler->settings['auth0_client_secret'],
-            $this->domain
-        );
-
-        // Return the API
-        return $this->authentication;
+    	// Return the provider
+	    return $this->provider;
     }
 
-    /**
-     * Cached Client Credentials
-     *
-     * @var array
-     */
-    public $clientCredentials = array();
-
-    /**
-     * Management API
-     *
-     * Perform the client credentials auth request to obtain an
-     * access token for the management API.
-     *
-     * @param bool $refresh
-     *
-     * @return Management|null
-     * @throws \GuzzleHttp\Exception\ClientException
-     * @throws \Auth0\SDK\Exception\ApiException
-     */
-    public function setUpManagementApi( $refresh=FALSE )
+	/**
+	 * Get the Client ID
+	 *
+	 * @return mixed
+	 */
+    public function getClientId()
     {
-        // If we haven't fetched the client credentials yet
-        if ( empty( $this->clientCredentials ) OR $refresh == TRUE )
-        {
-            // Try and get client credentials
-            try
-            {
-                // Fetch our client credentials
-                $this->clientCredentials = $this->authentication->client_credentials( array(
-                    'client_id' => $this->loginHandler->settings['auth0_api_client_id'],
-                    'client_secret' => $this->loginHandler->settings['auth0_api_client_secret'],
-                    'audience' => $this->loginHandler->settings['auth0_api_identifier'] )
-                );
-            }
+	    // Return the scopes
+	    return $this->loginHandler->settings['oidc_client_id'];
+    }
 
-            // Catch any errors
-            catch ( ClientException $e )
-            {
-                // Log errors
-                \IPS\Log::log( $e, 'auth0' );
-            }
+	/**
+	 * Get the Client Secret
+	 *
+	 * @return mixed
+	 */
+    public function getClientSecret()
+    {
+	    // Return the scopes
+	    return $this->loginHandler->settings['oidc_client_secret'];
+    }
 
-            catch ( ApiException $e )
-            {
-                // Log errors
-                \IPS\Log::log( $e, 'auth0' );
-            }
-        }
+	/**
+	 * Get the requested scopes
+	 *
+	 * @return mixed
+	 */
+    public function getScopes()
+    {
+    	// Return the scopes
+	    return $this->loginHandler->settings['oidc_scopes'];
+    }
 
-        // Make sure we have some client credentials
-        if ( !empty( $this->clientCredentials ) )
-        {
-            // Try and set up management API
-            try
-            {
-                // Set up management API
-                $this->management = new Management(
-                    $this->clientCredentials['access_token'],
-                    $this->domain
-                );
-            }
+	/**
+	 * Get the redirect URL
+	 *
+	 * @return mixed
+	 */
+    public function getRedirectUrl()
+    {
+    	// Return the redirect URL
+	    return $this->loginHandler->redirectUrl()->__toString();
+    }
 
-            // Unable to set up
-            catch ( ClientException $e )
-            {
-                // Log errors
-                \IPS\Log::log( $e, 'auth0' );
-            }
-        }
-
-        // Return management api
-        return $this->management;
+	/**
+	 * Return the certificate
+	 *
+	 * @return mixed
+	 */
+    public function getCertificate()
+    {
+    	// Return the certificate
+	    return $this->loginHandler->settings['oidc_certificate_path'];
     }
 }

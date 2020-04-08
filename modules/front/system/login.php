@@ -1,6 +1,6 @@
 <?php
 
-namespace IPS\auth0\modules\front\system;
+namespace IPS\oidc\modules\front\system;
 
 use Jumbojett\OpenIDConnectClient;
 use Jumbojett\OpenIDConnectClientException;
@@ -27,10 +27,10 @@ class _login extends \IPS\Dispatcher\Controller
         \IPS\Request::i()->setCookie( 'noCache', 1 );
 
         // Set session login
-        \IPS\Session::i()->setLocation( \IPS\Http\Url::internal( 'app=auth0&module=system&controller=login', 'front', 'auth0_login' ), array(), 'loc_logging_in' );
+        \IPS\Session::i()->setLocation( \IPS\Http\Url::internal( 'app=oidc&module=system&controller=login', 'front', 'oidc_login' ), array(), 'loc_logging_in' );
 
         // Redirect to login page
-        \IPS\Output::i()->redirect( \IPS\Http\Url::internal( 'app=auth0&module=system&controller=login&do=start', 'front', 'auth0_start' ) );
+        \IPS\Output::i()->redirect( \IPS\Http\Url::internal( 'app=oidc&module=system&controller=login&do=start', 'front', 'oidc_start' ) );
 	}
 
     /**
@@ -43,23 +43,43 @@ class _login extends \IPS\Dispatcher\Controller
 	protected function start()
     {
         // Get our login handler
-        $handler = \IPS\auth0\Manager\Configuration::i()->loginHandler;
+        $handler = \IPS\oidc\Manager\Configuration::i()->loginHandler;
 
         // If we dont have a handler enabled
         if ( $handler AND $handler->enabled )
         {
-            // Get our auth0 domain
-            $domain = \IPS\Http\Url::external( $handler->settings['auth0_domain'] );
-            $domain = $domain->setScheme( 'https' );
-            $domain = $domain->setPath( '/' );
-
             // Try and authenticate
             try
             {
                 // Start authentication flow
-                $oidc = new OpenIDConnectClient( $domain->__toString(), $handler->settings['auth0_client_id'], $handler->settings['auth0_client_secret'] );
-                $oidc->addScope( array( 'profile', 'email', 'openid' ) );
-                $oidc->redirectURL = \IPS\Http\Url::internal( 'app=auth0&module=system&controller=login&do=start', 'front' )->__toString();
+                $oidc = new OpenIDConnectClient(
+                	\IPS\oidc\Manager\Configuration::i()->getProvider(),
+	                \IPS\oidc\Manager\Configuration::i()->getClientId(),
+	                \IPS\oidc\Manager\Configuration::i()->getClientSecret()
+                );
+
+                // Add scopes
+                $oidc->addScope( \IPS\oidc\Manager\Configuration::i()->getScopes() );
+
+	            // If ignoring SSL
+	            if ( $handler->settings['oidc_ignore_verification'] )
+	            {
+	            	// Turn verification off
+		            $oidc->setVerifyHost(false);
+		            $oidc->setVerifyPeer(false);
+	            }
+
+	            // If we are using a custom certificate
+	            if ( $handler->settings['oidc_certificate'] )
+	            {
+		            // Set the cert path
+		            $oidc->setCertPath( \IPS\oidc\Manager\Configuration::i()->getCertificate() );
+	            }
+
+	            // Set redirect URL
+	            $oidc->setRedirectURL( \IPS\oidc\Manager\Configuration::i()->getRedirectUrl() );
+
+                // Start auth process
                 $oidc->authenticate();
 
                 // Get the email
@@ -82,7 +102,7 @@ class _login extends \IPS\Dispatcher\Controller
                     try
                     {
                         // Create an account
-                        $member = $handler->createAccount( NULL, $email );
+	                    $member = $handler->createAccount( NULL, $email );
 
                         // Forward to the completion page
                         \IPS\Output::i()->redirect( \IPS\Http\Url::internal( 'app=core&module=system&controller=register&do=complete' ) );
@@ -92,10 +112,10 @@ class _login extends \IPS\Dispatcher\Controller
                     catch ( \IPS\Login\Exception $exception )
                     {
                         // Log the exception
-                        \IPS\Log::log( $exception, 'auth0' );
+                        \IPS\Log::log( $exception, 'oidc' );
 
                         // Redirect to error page
-                        \IPS\Output::i()->redirect( \IPS\Http\Url::internal( 'app=auth0&module=system&controller=login&do=error', 'front', 'auth0_error' )->setQueryString( array( 'code' => $exception->getCode(), 'description' => $exception->getMessage() ) ) );
+                        \IPS\Output::i()->redirect( \IPS\Http\Url::internal( 'app=oidc&module=system&controller=login&do=error', 'front', 'oidc_error' )->setQueryString( array( 'code' => $exception->getCode(), 'description' => $exception->getMessage() ) ) );
                     }
                 }
 
@@ -111,10 +131,10 @@ class _login extends \IPS\Dispatcher\Controller
             catch ( OpenIDConnectClientException $exception )
             {
                 // Log the exception
-                \IPS\Log::log( $exception, 'auth0' );
+                \IPS\Log::log( $exception, 'oidc' );
 
                 // Redirect to error page
-                \IPS\Output::i()->redirect( \IPS\Http\Url::internal( 'app=auth0&module=system&controller=login&do=error', 'front', 'auth0_error' )->setQueryString( array( 'code' => $exception->getCode(), 'description' => $exception->getMessage() ) ) );
+                \IPS\Output::i()->redirect( \IPS\Http\Url::internal( 'app=oidc&module=system&controller=login&do=error', 'front', 'oidc_error' )->setQueryString( array( 'code' => $exception->getCode(), 'description' => $exception->getMessage() ) ) );
             }
         }
 
@@ -122,10 +142,10 @@ class _login extends \IPS\Dispatcher\Controller
         else
         {
             // Log the exception
-            \IPS\Log::log( 'auth0_error_login_handler_disabled', 'auth0' );
+            \IPS\Log::log( 'oidc_error_login_handler_disabled', 'oidc' );
 
             // Redirect to error page
-            \IPS\Output::i()->redirect( \IPS\Http\Url::internal( 'app=auth0&module=system&controller=login&do=error', 'front', 'auth0_error' )->setQueryString( array( 'code' => '1', 'description' => 'auth0_error_login_handler_disabled' ) ) );
+            \IPS\Output::i()->redirect( \IPS\Http\Url::internal( 'app=oidc&module=system&controller=login&do=error', 'front', 'oidc_error' )->setQueryString( array( 'code' => '1', 'description' => 'oidc_error_login_handler_disabled' ) ) );
         }
     }
 
@@ -142,7 +162,7 @@ class _login extends \IPS\Dispatcher\Controller
         \IPS\Output::i()->bodyClasses[] = 'ipsLayout_minimal';
         \IPS\Output::i()->sidebar['enabled'] = FALSE;
         \IPS\Output::i()->pageCaching = FALSE;
-        \IPS\Output::i()->title = \IPS\Member::loggedIn()->language()->addToStack( 'auth0_error' );
+        \IPS\Output::i()->title = \IPS\Member::loggedIn()->language()->addToStack( 'oidc_error' );
         \IPS\Output::i()->output = \IPS\Theme::i()->getTemplate( 'system' )->error( \IPS\Request::i()->code, \IPS\Request::i()->description );
     }
 }

@@ -1,17 +1,17 @@
 {
   "topLevel": "",
   "pages": {
-    "auth0_login": {
-      "friendly": "auth0/login",
-      "real": "app=auth0&module=system&controller=login"
+    "oidc_login": {
+      "friendly": "oidc/login",
+      "real": "app=oidc&module=system&controller=login"
     },
-    "auth0_start": {
-      "friendly": "auth0/login/start",
-      "real": "app=auth0&module=system&controller=login&do=start"
+    "oidc_start": {
+      "friendly": "oidc/login/start",
+      "real": "app=oidc&module=system&controller=login&do=start"
     },
-    "auth0_error": {
-      "friendly": "auth0/login/error",
-      "real": "app=auth0&module=system&controller=login&do=error"
+    "oidc_error": {
+      "friendly": "oidc/login/error",
+      "real": "app=oidc&module=system&controller=login&do=error"
     }
   }
 }

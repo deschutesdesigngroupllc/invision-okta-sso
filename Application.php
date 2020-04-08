@@ -1,21 +1,21 @@
 <?php
 
 /**
- * @brief		Auth0 Single Sign-On Integration Application Class
+ * @brief		OIDC Single Sign-On Application Class
  * @author		<a href='https://www.deschutesdesigngroup.com'>Deschutes Design Group LLC</a>
  * @copyright	(c) 2019 Deschutes Design Group LLC
  * @package		Invision Community
- * @subpackage	Auth0 Single Sign-On Integration
+ * @subpackage	OIDC Single Sign-On
  * @since		07 Jul 2019
  * @version		
  */
  
-namespace IPS\auth0;
+namespace IPS\oidc;
 
-require_once \IPS\ROOT_PATH . '/applications/auth0/interface/vendor/autoload.php';
+require_once \IPS\ROOT_PATH . '/applications/oidc/interface/vendor/autoload.php';
 
 /**
- * Auth0 Single Sign-On Integration Application Class
+ * OIDC Single Sign-On Application Class
  */
 class _Application extends \IPS\Application
 {
