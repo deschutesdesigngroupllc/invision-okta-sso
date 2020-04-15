@@ -161,4 +161,28 @@ class _OIDC extends \IPS\Login\Handler
         // Return the settings
         return $return;
     }
+
+	/**
+	 * Can this handler process a password change for a member?
+	 *
+	 * @return	bool
+	 */
+	public function canChangePassword( \IPS\Member $member )
+	{
+		// Prevent changing password
+		return FALSE;
+	}
+
+	/**
+	 * Create new IPB account from email
+	 *
+	 * @param $email
+	 *
+	 * @return mixed
+	 */
+	public function createNewAccount( $email )
+	{
+		// Create new account
+		return $this->createAccount( NULL, $email );
+	}
 }

@@ -79,52 +79,18 @@ class _login extends \IPS\Dispatcher\Controller
 	            // Set redirect URL
 	            $oidc->setRedirectURL( \IPS\oidc\Manager\Configuration::i()->getRedirectUrl() );
 
-                // Start auth process
-                $oidc->authenticate();
+                // If we successfully authenticated
+	            if ( $oidc->authenticate() )
+	            {
+	            	// Process the login
+					\IPS\oidc\Manager\Configuration::i()->processLogin( $oidc );
+	            }
 
-                // Get the email
-                $email = $oidc->requestUserInfo( 'email' );
+	            // We weren't able to authenticate for some reason
+	            else
+	            {
 
-                // Check if we have someone logged in already
-                if ( \IPS\Member::loggedIn()->member_id )
-                {
-                    // Log them out
-                    \IPS\Login::logout();
-                }
-
-                // Try and load the member
-                $member = \IPS\Member::load( $email, 'email' );
-
-                // We don't have a member with that ID
-                if ( !$member->member_id )
-                {
-                    // Try and create an account
-                    try
-                    {
-                        // Create an account
-	                    $member = $handler->createAccount( NULL, $email );
-
-                        // Forward to the completion page
-                        \IPS\Output::i()->redirect( \IPS\Http\Url::internal( 'app=core&module=system&controller=register&do=complete' ) );
-                    }
-
-                    // Unable to create account
-                    catch ( \IPS\Login\Exception $exception )
-                    {
-                        // Log the exception
-                        \IPS\Log::log( $exception, 'oidc' );
-
-                        // Redirect to error page
-                        \IPS\Output::i()->redirect( \IPS\Http\Url::internal( 'app=oidc&module=system&controller=login&do=error', 'front', 'oidc_error' )->setQueryString( array( 'code' => $exception->getCode(), 'description' => $exception->getMessage() ) ) );
-                    }
-                }
-
-                // Create login success method
-                $success = new \IPS\Login\Success( $member, $handler, FALSE, FALSE );
-                $success->process();
-
-                // Redirect to previous page
-                \IPS\Output::i()->redirect( \IPS\Http\Url::internal( '' )->setQueryString( '_fromLogin', 1 ) );
+	            }
             }
 
             // Catch our errors

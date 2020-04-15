@@ -3,6 +3,9 @@
 namespace IPS\oidc\Manager;
 
 /* To prevent PHP errors (extending class does not exist) revealing path */
+
+use Jumbojett\OpenIDConnectClient;
+
 if ( !\defined( '\IPS\SUITE_UNIQUE_KEY' ) )
 {
     header( ( isset( $_SERVER['SERVER_PROTOCOL'] ) ? $_SERVER['SERVER_PROTOCOL'] : 'HTTP/1.0' ) . ' 403 Forbidden' );
@@ -103,5 +106,94 @@ class _Configuration extends \IPS\Patterns\Singleton
     {
     	// Return the certificate
 	    return $this->loginHandler->settings['oidc_certificate_path'];
+    }
+
+	/**
+	 * @param  OpenIDConnectClient  $oidc
+	 */
+    public function processLogin( OpenIDConnectClient $oidc )
+    {
+	    // Check if we have someone logged in already
+	    if ( \IPS\Member::loggedIn()->member_id )
+	    {
+		    // Log them out
+		    \IPS\Login::logout();
+	    }
+
+	    // Get the subject from the ID token
+	    $token  = $oidc->getIdTokenPayload();
+
+		// Check to see if the user has signed in before
+	    try
+	    {
+		    // Get the associated member to the sub claim
+		    $member = \IPS\Db::i()->select( '*', 'oidc_members', array( 'sub=?', $token->sub ) )->first();
+
+		    // Try and load the member
+		    $member = \IPS\Member::load( $member['member_id'] );
+
+		    // We don't have a member with that ID
+		    if ( !$member->member_id )
+		    {
+		    	// Get the user's email
+			    $email = $oidc->requestUserInfo( 'email' );
+
+				// Create new member
+			    $member = $this->createOrUpdateUser( $email, $token->sub );
+		    }
+	    }
+
+	    // No SSO link has been created
+	    catch ( \UnderflowException $exception )
+	    {
+		    // Get the user's email
+		    $email = $oidc->requestUserInfo( 'email' );
+
+		    // Create/update user in IPB
+		    $member = $this->createOrUpdateUser( $email, $token->sub );
+	    }
+
+	    // Create login success method
+	    $success = new \IPS\Login\Success( $member, $this->loginHandler, FALSE, FALSE );
+	    $success->process();
+
+	    // Redirect to previous page
+	    \IPS\Output::i()->redirect( \IPS\Http\Url::internal( '' )->setQueryString( '_fromLogin', 1 ) );
+    }
+
+	/**
+	 * @param $email
+	 */
+    protected function createOrUpdateUser( $email, $sub )
+    {
+	    // Try and create an account
+	    try
+	    {
+	    	// Try and see if we even have a user with that email
+		    $member = \IPS\Member::load( $email, 'email' );
+
+		    // If we don't have a member
+		    if ( !$member->member_id )
+		    {
+		    	// Create an account
+			    $member = $this->loginHandler->createNewAccount( $email );
+		    }
+
+		    // Update their SSO login link
+		    \IPS\Db::i()->insert( 'oidc_members', array( 'member_id' => $member->member_id, 'sub' => $sub ), TRUE );
+
+		    // Return the member
+		    return $member;
+	    }
+
+	    // Unable to create account
+	    catch ( \IPS\Login\Exception $exception )
+	    {
+		    // Log the exception
+		    \IPS\Log::log( $exception, 'oidc' );
+
+		    // Redirect to error page
+		    \IPS\Output::i()->redirect( \IPS\Http\Url::internal( 'app=oidc&module=system&controller=login&do=error', 'front', 'oidc_error' )->setQueryString( array( 'code' => $exception->getCode(), 'description' => $exception->getMessage() ) ) );
+	    }
     }
 }
