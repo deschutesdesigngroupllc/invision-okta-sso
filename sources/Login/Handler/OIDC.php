@@ -110,6 +110,8 @@ class _OIDC extends \IPS\Login\Handler
 	    $return['oidc_ignore_verification'] = new \IPS\Helpers\Form\YesNo( 'oidc_ignore_verification', isset( $this->settings['oidc_ignore_verification'] ) ? $this->settings['oidc_ignore_verification'] : FALSE, TRUE );
 	    $cert = $this->settings['oidc_certificate'] ? \IPS\File::get( 'oidc_Certificate', $this->settings['oidc_certificate_url'] ) : NULL;
 	    $return['oidc_certificate'] = new \IPS\Helpers\Form\Upload( 'oidc_certificate', $cert, FALSE, array( 'storageExtension' => 'oidc_Certificate', 'obscure' => FALSE, 'storageContainer' => 'oidc_certificates', 'multiple' => FALSE, 'allowedFileTypes' => array( 'cer', 'p12', 'pem' ) ) );
+	    $return['oidc_register_url'] = new \IPS\Helpers\Form\Text( 'oidc_register_url', isset( $this->settings['oidc_register_url'] ) ? $this->settings['oidc_register_url'] : NULL, FALSE );
+	    $return['oidc_logout_url'] = new \IPS\Helpers\Form\Text( 'oidc_logout_url', isset( $this->settings['oidc_logout_url'] ) ? $this->settings['oidc_logout_url'] : NULL, FALSE );
 
         // Return the form settings
         return $return;

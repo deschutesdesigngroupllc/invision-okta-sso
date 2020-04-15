@@ -15,7 +15,19 @@ class oidc_hook_register extends _HOOK_CLASS_
 	 */
 	protected function manage()
 	{
-		// Redirect to login page
-        \IPS\Output::i()->redirect( \IPS\Http\Url::internal( 'app=oidc&module=system&controller=login', 'front', 'oidc_login' ) );	
+	    // Do we have a specific registration url
+		$url = \IPS\oidc\Manager\Configuration::i()->loginHandler->settings['oidc_register_url'];
+        if ( isset( $url ) AND $url != NULL )
+		{
+			// Redirect to registration link
+			\IPS\Output::i()->redirect( \IPS\Http\Url::external( $url ) );
+		}
+
+        // No specific link
+		else
+		{
+			// Redirect to login page
+			\IPS\Output::i()->redirect( \IPS\Http\Url::internal( 'app=oidc&module=system&controller=login', 'front', 'oidc_login' ) );
+		}
     }
 }

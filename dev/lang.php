@@ -29,6 +29,10 @@ $lang = array(
     'oidc_ignore_verification_desc' => 'In some cases you may need to disable SSL security on your development systems. Note: This is not recommended on production systems.',
 	'oidc_certificate' => 'Certificate',
     'oidc_certificate_desc' => 'The root certificate authority of your OIDC host allowing you to verify their identity and establish a secure connection. Only needed if the CA is not signed by an official trusted CA.',
+	'oidc_register_url' => 'Registration URL',
+    'oidc_register_url_desc' => 'If provided, the user will be taken to this URL when attempting to create an account.',
+	'oidc_logout_url' => 'Logout URL',
+	'oidc_logout_url_desc' => 'If provided, the user will be taken to this URL when attempting to logout.',
 
     // Errors
     'oidc_error' => 'Error',

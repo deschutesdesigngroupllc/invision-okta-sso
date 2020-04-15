@@ -16,6 +16,15 @@ class oidc_hook_logout extends _HOOK_CLASS_
 	 */
 	static public function logout( \IPS\Http\Url $redirectUrl=NULL )
 	{
-		return parent::logout( $redirectUrl );
+		// Logout out of system
+		parent::logout( $redirectUrl );
+
+		// Do we have a specific logout url
+		$url = \IPS\oidc\Manager\Configuration::i()->loginHandler->settings['oidc_logout_url'];
+		if ( isset( $url ) AND $url != NULL )
+		{
+			// Redirect to logout link
+			\IPS\Output::i()->redirect( \IPS\Http\Url::external( $url ) );
+		}
 	}
 }
