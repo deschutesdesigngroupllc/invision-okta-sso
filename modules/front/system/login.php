@@ -79,18 +79,11 @@ class _login extends \IPS\Dispatcher\Controller
 	            // Set redirect URL
 	            $oidc->setRedirectURL( \IPS\oidc\Manager\Configuration::i()->getRedirectUrl() );
 
-                // If we successfully authenticated
-	            if ( $oidc->authenticate() )
-	            {
-	            	// Process the login
-					\IPS\oidc\Manager\Configuration::i()->processLogin( $oidc );
-	            }
+                // Process authorization and authentication
+	            $oidc->authenticate();
 
-	            // We weren't able to authenticate for some reason
-	            else
-	            {
-
-	            }
+	            // Process the login
+				\IPS\oidc\Manager\Configuration::i()->processLogin( $oidc );
             }
 
             // Catch our errors

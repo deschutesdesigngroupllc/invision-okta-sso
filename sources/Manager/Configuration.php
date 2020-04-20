@@ -121,7 +121,7 @@ class _Configuration extends \IPS\Patterns\Singleton
 	    }
 
 	    // Get the subject from the ID token
-	    $token  = $oidc->getIdTokenPayload();
+	    $token = $oidc->getIdTokenPayload();
 
 		// Check to see if the user has signed in before
 	    try
