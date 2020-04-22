@@ -120,7 +120,7 @@ class _Configuration extends \IPS\Patterns\Singleton
 		    \IPS\Login::logout();
 	    }
 
-	    // Get the subject from the ID token
+	    // Get the ID token payload
 	    $token = $oidc->getIdTokenPayload();
 
 		// Check to see if the user has signed in before
@@ -139,7 +139,7 @@ class _Configuration extends \IPS\Patterns\Singleton
 			    $email = $oidc->requestUserInfo( 'email' );
 
 				// Create new member
-			    $member = $this->createOrUpdateUser( $email, $token->sub );
+			    $member = $this->getMember( $email );
 		    }
 	    }
 
@@ -150,8 +150,11 @@ class _Configuration extends \IPS\Patterns\Singleton
 		    $email = $oidc->requestUserInfo( 'email' );
 
 		    // Create/update user in IPB
-		    $member = $this->createOrUpdateUser( $email, $token->sub );
+		    $member = $this->getMember( $email );
 	    }
+
+	    // Update their SSO login link
+	    \IPS\Db::i()->insert( 'oidc_members', array( 'member_id' => $member->member_id, 'sub' => $token->sub, 'id_token' => $oidc->getIdToken(), 'access_token' => $oidc->getAccessToken() ), TRUE );
 
 	    // Create login success method
 	    $success = new \IPS\Login\Success( $member, $this->loginHandler, FALSE, FALSE );
@@ -162,9 +165,13 @@ class _Configuration extends \IPS\Patterns\Singleton
     }
 
 	/**
+	 * Load the member by email or create a new one
+	 *
 	 * @param $email
+	 *
+	 * @return \IPS\Member
 	 */
-    protected function createOrUpdateUser( $email, $sub )
+    protected function getMember( $email )
     {
 	    // Try and create an account
 	    try
@@ -178,9 +185,6 @@ class _Configuration extends \IPS\Patterns\Singleton
 		    	// Create an account
 			    $member = $this->loginHandler->createNewAccount( $email );
 		    }
-
-		    // Update their SSO login link
-		    \IPS\Db::i()->insert( 'oidc_members', array( 'member_id' => $member->member_id, 'sub' => $sub ), TRUE );
 
 		    // Return the member
 		    return $member;

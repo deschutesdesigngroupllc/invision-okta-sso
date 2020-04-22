@@ -16,6 +16,9 @@ class oidc_hook_logout extends _HOOK_CLASS_
 	 */
 	static public function logout( \IPS\Http\Url $redirectUrl=NULL )
 	{
+	    // Save member who is logging out
+		$member = \IPS\Member::loggedIn();
+
 		// Logout out of system
 		parent::logout( $redirectUrl );
 
@@ -23,8 +26,18 @@ class oidc_hook_logout extends _HOOK_CLASS_
 		$url = \IPS\oidc\Manager\Configuration::i()->loginHandler->settings['oidc_logout_url'];
 		if ( isset( $url ) AND $url != NULL )
 		{
-			// Redirect to logout link
-			\IPS\Output::i()->redirect( \IPS\Http\Url::external( $url ) );
+		    // Compose our logout URL
+            $logout = \IPS\Http\Url::external( $url );
+
+            // If we are appending the ID token
+            if ( \IPS\oidc\Manager\Configuration::i()->loginHandler->settings['oidc_logout_url_id_token'] AND $member->oidcLoginLink() )
+            {
+	            // Add our ID token to the URL
+	            $logout = \IPS\Http\Url::external( $url )->setQueryString( array( \IPS\oidc\Manager\Configuration::i()->loginHandler->settings['oidc_logout_url_id_token_parameter'] => $member->oidcLoginLink()['id_token'] ) );
+            }
+
+            // Redirect
+			\IPS\Output::i()->redirect( $logout );
 		}
 	}
 }

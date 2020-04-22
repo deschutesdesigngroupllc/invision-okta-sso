@@ -106,12 +106,14 @@ class _OIDC extends \IPS\Login\Handler
         $return['oidc_provider'] = new \IPS\Helpers\Form\Text( 'oidc_provider', isset( $this->settings['oidc_provider'] ) ? $this->settings['oidc_provider'] : NULL, TRUE );
         $return['oidc_client_id'] = new \IPS\Helpers\Form\Text( 'oidc_client_id', isset( $this->settings['oidc_client_id'] ) ? $this->settings['oidc_client_id'] : NULL, TRUE );
 		$return['oidc_client_secret'] = new \IPS\Helpers\Form\Text( 'oidc_client_secret', isset( $this->settings['oidc_client_secret'] ) ? $this->settings['oidc_client_secret'] : NULL, TRUE );
-	    $return['oidc_scopes'] = new \IPS\Helpers\Form\Stack( 'oidc_scopes', isset( $this->settings['oidc_scopes'] ) ? $this->settings['oidc_scopes'] : array(), TRUE, array() );
+	    $return['oidc_scopes'] = new \IPS\Helpers\Form\Stack( 'oidc_scopes', isset( $this->settings['oidc_scopes'] ) ? $this->settings['oidc_scopes'] : array(), TRUE );
 	    $return['oidc_ignore_verification'] = new \IPS\Helpers\Form\YesNo( 'oidc_ignore_verification', isset( $this->settings['oidc_ignore_verification'] ) ? $this->settings['oidc_ignore_verification'] : FALSE, TRUE );
 	    $cert = $this->settings['oidc_certificate'] ? \IPS\File::get( 'oidc_Certificate', $this->settings['oidc_certificate_url'] ) : NULL;
 	    $return['oidc_certificate'] = new \IPS\Helpers\Form\Upload( 'oidc_certificate', $cert, FALSE, array( 'storageExtension' => 'oidc_Certificate', 'obscure' => FALSE, 'storageContainer' => 'oidc_certificates', 'multiple' => FALSE, 'allowedFileTypes' => array( 'cer', 'p12', 'pem' ) ) );
 	    $return['oidc_register_url'] = new \IPS\Helpers\Form\Text( 'oidc_register_url', isset( $this->settings['oidc_register_url'] ) ? $this->settings['oidc_register_url'] : NULL, FALSE );
 	    $return['oidc_logout_url'] = new \IPS\Helpers\Form\Text( 'oidc_logout_url', isset( $this->settings['oidc_logout_url'] ) ? $this->settings['oidc_logout_url'] : NULL, FALSE );
+	    $return['oidc_logout_url_id_token'] = new \IPS\Helpers\Form\YesNo( 'oidc_logout_url_id_token', isset( $this->settings['oidc_logout_url_id_token'] ) ? $this->settings['oidc_logout_url_id_token'] : FALSE, FALSE, array( 'togglesOn' => array( 'oidc_logout_url_id_token_parameter' ) ) );
+	    $return['oidc_logout_url_id_token_parameter'] = new \IPS\Helpers\Form\Text( 'oidc_logout_url_id_token_parameter', isset( $this->settings['oidc_logout_url_id_token_parameter'] ) ? $this->settings['oidc_logout_url_id_token_parameter'] : NULL, FALSE, array(), NULL, NULL, NULL, 'oidc_logout_url_id_token_parameter' );
 
         // Return the form settings
         return $return;

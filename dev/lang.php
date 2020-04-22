@@ -33,6 +33,10 @@ $lang = array(
     'oidc_register_url_desc' => 'If provided, the user will be taken to this URL when attempting to create an account.',
 	'oidc_logout_url' => 'Logout URL',
 	'oidc_logout_url_desc' => 'If provided, the user will be taken to this URL when attempting to logout.',
+	'oidc_logout_url_id_token' => 'Append ID Token',
+    'oidc_logout_url_id_token_desc' => 'Add member\'s ID token to the end of the logout URL.',
+	'oidc_logout_url_id_token_parameter' => 'ID Token Paramter',
+    'oidc_logout_url_id_token_parameter_desc' => 'The name of the parameter the ID token will be set as within the logout URL',
 
     // Errors
     'oidc_error' => 'Error',
