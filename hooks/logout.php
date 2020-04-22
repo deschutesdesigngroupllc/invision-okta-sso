@@ -22,22 +22,31 @@ class oidc_hook_logout extends _HOOK_CLASS_
 		// Logout out of system
 		parent::logout( $redirectUrl );
 
-		// Do we have a specific logout url
-		$url = \IPS\oidc\Manager\Configuration::i()->loginHandler->settings['oidc_logout_url'];
-		if ( isset( $url ) AND $url != NULL )
+		// Try and get logout url
+		try
 		{
-		    // Compose our logout URL
-            $logout = \IPS\Http\Url::external( $url );
+            // Load provider
+            $provider = \IPS\oidc\Integration\Provider::load( \IPS\oidc\Manager\Configuration::i()->loginHandler->settings['oidc_provider'] );
 
-            // If we are appending the ID token
-            if ( \IPS\oidc\Manager\Configuration::i()->loginHandler->settings['oidc_logout_url_id_token'] AND $member->oidcLoginLink() )
-            {
-	            // Add our ID token to the URL
-	            $logout = \IPS\Http\Url::external( $url )->setQueryString( array( \IPS\oidc\Manager\Configuration::i()->loginHandler->settings['oidc_logout_url_id_token_parameter'] => $member->oidcLoginLink()['id_token'] ) );
-            }
+			// Do we have a specific logout url
+			if ( $provider->getLogoutUrl() )
+			{
+				// Compose our logout URL
+				$logout = \IPS\Http\Url::external( $provider->getLogoutUrl() );
 
-            // Redirect
-			\IPS\Output::i()->redirect( $logout );
+				// If we are appending the ID token
+				if ( $provider->logout_url_id_token AND $member->oidcLoginLink() )
+				{
+					// Add our ID token to the URL
+					$logout = \IPS\Http\Url::external( $provider->getLogoutUrl() )->setQueryString( array( $provider->logout_url_id_token_parameter => $member->oidcLoginLink()['id_token'] ) );
+				}
+
+				// Redirect
+				\IPS\Output::i()->redirect( $logout );
+			}
 		}
+
+		// Unable to load provider
+        catch ( \OutOfRangeException $exception ) {}
 	}
 }

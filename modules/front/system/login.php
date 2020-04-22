@@ -51,33 +51,32 @@ class _login extends \IPS\Dispatcher\Controller
             // Try and authenticate
             try
             {
+            	// Get our selected provider
+	            $provider = \IPS\oidc\Integration\Provider::load( $handler->settings['oidc_provider'] );
+
                 // Start authentication flow
                 $oidc = new OpenIDConnectClient(
-                	\IPS\oidc\Manager\Configuration::i()->getProvider(),
-	                \IPS\oidc\Manager\Configuration::i()->getClientId(),
-	                \IPS\oidc\Manager\Configuration::i()->getClientSecret()
+                	$provider->getProvider(),
+	                $provider->getClientId(),
+	                $provider->getClientSecret()
                 );
 
                 // Add scopes
-                $oidc->addScope( \IPS\oidc\Manager\Configuration::i()->getScopes() );
+                $oidc->addScope( $provider->getScopes() );
 
-	            // If ignoring SSL
-	            if ( $handler->settings['oidc_ignore_verification'] )
-	            {
-	            	// Turn verification off
-		            $oidc->setVerifyHost(false);
-		            $oidc->setVerifyPeer(false);
-	            }
+	            // Set SSL settings
+	            $oidc->setVerifyHost( $provider->setVerifyHost() );
+	            $oidc->setVerifyPeer( $provider->setVerifyPeer() );
 
 	            // If we are using a custom certificate
-	            if ( $handler->settings['oidc_certificate'] )
+	            if ( $provider->getCertificate() )
 	            {
 		            // Set the cert path
-		            $oidc->setCertPath( \IPS\oidc\Manager\Configuration::i()->getCertificate() );
+		            $oidc->setCertPath( $provider->getCertificatePath() );
 	            }
 
 	            // Set redirect URL
-	            $oidc->setRedirectURL( \IPS\oidc\Manager\Configuration::i()->getRedirectUrl() );
+	            $oidc->setRedirectURL( \IPS\oidc\Manager\Configuration::i()->redirectUrl );
 
                 // Process authorization and authentication
 	            $oidc->authenticate();

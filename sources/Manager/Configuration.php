@@ -22,11 +22,11 @@ class _Configuration extends \IPS\Patterns\Singleton
     public $loginHandler = NULL;
 
     /**
-     * OIDC Provider
+     * Redirect URL
      *
      * @var |null
      */
-    public $provider = NULL;
+    public $redirectUrl = NULL;
 
     /**
      * Constructor
@@ -38,74 +38,8 @@ class _Configuration extends \IPS\Patterns\Singleton
         // Find our login handler
         $this->loginHandler = \IPS\Login\Handler::findMethod( 'IPS\oidc\Login\Handler\OIDC' );
 
-        // Get our domain
-        $this->provider = $this->loginHandler->settings['oidc_provider'];
-    }
-
-	/**
-	 * Get the Provider
-	 *
-	 * @return |null
-	 */
-    public function getProvider()
-    {
-    	// Return the provider
-	    return $this->provider;
-    }
-
-	/**
-	 * Get the Client ID
-	 *
-	 * @return mixed
-	 */
-    public function getClientId()
-    {
-	    // Return the scopes
-	    return $this->loginHandler->settings['oidc_client_id'];
-    }
-
-	/**
-	 * Get the Client Secret
-	 *
-	 * @return mixed
-	 */
-    public function getClientSecret()
-    {
-	    // Return the scopes
-	    return $this->loginHandler->settings['oidc_client_secret'];
-    }
-
-	/**
-	 * Get the requested scopes
-	 *
-	 * @return mixed
-	 */
-    public function getScopes()
-    {
-    	// Return the scopes
-	    return $this->loginHandler->settings['oidc_scopes'];
-    }
-
-	/**
-	 * Get the redirect URL
-	 *
-	 * @return mixed
-	 */
-    public function getRedirectUrl()
-    {
-    	// Return the redirect URL
-	    return $this->loginHandler->redirectUrl()->__toString();
-    }
-
-	/**
-	 * Return the certificate
-	 *
-	 * @return mixed
-	 */
-    public function getCertificate()
-    {
-    	// Return the certificate
-	    return $this->loginHandler->settings['oidc_certificate_path'];
+        // Set redirect URL
+        $this->redirectUrl = \IPS\Http\Url::internal( 'app=oidc&module=system&controller=login&do=start', 'front' )->__toString();
     }
 
 	/**
