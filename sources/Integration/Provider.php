@@ -15,6 +15,13 @@ if ( !\defined( '\IPS\SUITE_UNIQUE_KEY' ) )
 class _Provider extends \IPS\Node\Model implements \IPS\oidc\Integration\Factory
 {
 	/**
+	 * List of OIDC providers
+	 */
+	const OIDC_PROVIDER_OKTA = 'okta';
+	const OIDC_PROVIDER_AUTH0 = 'auth0';
+	const OIDC_PROVIDER_CUSTOM = 'custom';
+
+	/**
 	 * [ActiveRecord] Multiton Store
 	 *
 	 * @var string
@@ -72,17 +79,6 @@ class _Provider extends \IPS\Node\Model implements \IPS\oidc\Integration\Factory
 	}
 
 	/**
-	 * [Node] Get description
-	 *
-	 * @return    string
-	 */
-	protected function get__description()
-	{
-		// Return the node's description
-		return (string) strip_tags( mb_strlen( $this->desc ) > 50 ? mb_substr( $this->desc, 0, 200 ) . "..." : $this->desc );
-	}
-
-	/**
 	 * [Db] Return the string representation of the object, the id
 	 *
 	 * @return    string
@@ -127,6 +123,7 @@ class _Provider extends \IPS\Node\Model implements \IPS\oidc\Integration\Factory
 		$form->addHeader( 'header' );
 		$form->addMessage( 'message' );
 		$form->addMessage( \IPS\Member::loggedIn()->language()->addToStack( 'oidc_login_handler_info', FALSE, array( 'sprintf' => array( \IPS\oidc\Manager\Configuration::i()->redirectUrl ) ) ) );
+		$form->add( new \IPS\Helpers\Form\Select( 'company', $this->company ? $this->company : NULL, TRUE, array( 'options' => array( static::OIDC_PROVIDER_CUSTOM => 'Custom', static::OIDC_PROVIDER_AUTH0 => 'Auth0', static::OIDC_PROVIDER_OKTA => 'Okta' ), 'toggles' => array( static::OIDC_PROVIDER_AUTH0 => array( 'auth0_api_key'), static::OIDC_PROVIDER_OKTA => array( 'okta_api_key' ) ) ) ) );
 		$form->add( new \IPS\Helpers\Form\Text( 'name', $this->name ? $this->name : NULL, TRUE ) );
 		$form->add( new \IPS\Helpers\Form\Text( 'provider', $this->provider ? $this->provider : NULL, TRUE ) );
 		$form->add( new \IPS\Helpers\Form\Text( 'client_id', $this->client_id ? $this->client_id : NULL, TRUE ) );
@@ -140,6 +137,10 @@ class _Provider extends \IPS\Node\Model implements \IPS\oidc\Integration\Factory
 		$form->add( new \IPS\Helpers\Form\Text( 'logout_url', $this->logout_url ? $this->logout_url : NULL, FALSE ) );
 		$form->add( new \IPS\Helpers\Form\YesNo( 'logout_url_id_token', $this->logout_url_id_token ? $this->logout_url_id_token : FALSE, FALSE, array( 'togglesOn' => array( 'logout_url_id_token_parameter' ) ) ) );
 		$form->add( new \IPS\Helpers\Form\Text( 'logout_url_id_token_parameter', $this->logout_url_id_token_parameter ? $this->logout_url_id_token_parameter : NULL, FALSE, array(), NULL, NULL, NULL, 'logout_url_id_token_parameter' ) );
+
+		// Predefined Configs
+		$form->add( new \IPS\Helpers\Form\Text( 'okta_api_key', $this->okta_api_key ? $this->okta_api_key : NULL, FALSE, array(), NULL, NULL, NULL, 'okta_api_key' ) );
+		$form->add( new \IPS\Helpers\Form\Text( 'auth0_api_key', $this->auth0_api_key ? $this->auth0_api_key : NULL, FALSE, array(), NULL, NULL, NULL, 'auth0_api_key' ) );
 	}
 
 	/**

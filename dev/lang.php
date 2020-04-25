@@ -10,7 +10,8 @@ $lang = array(
     'menutab__oidc_icon' => 'sign-in',
     'menu__oidc_integrations' => 'Integrations',
 	'menu__oidc_integrations_providers' => 'Identity Providers',
-    'menu__oidc_system' => 'System',
+	'menu__oidc_integrations_tasks' => 'Tasks',
+	'menu__oidc_system' => 'System',
     'menu__oidc_system_handlers' => 'Login Handlers',
 
     // Modules
@@ -28,6 +29,8 @@ $lang = array(
     // ACP Form
 	'header' => 'Identity Provider Configuration',
 	'message' => 'Once you\'ve created your client application in your OIDC provider, enter the credentials here. This application works by auto discovering your Open ID Connect Configuration located at https://your_provider_.com/.well-known/openid-configuration. If your application is OIDC compliant, this file must be present. If you receive an error about failure to auto-discover, please contact your OIDC application technical support to have them remedy the issue.',
+	'company' => 'Pre-Defined Configurations',
+	'company_desc' => 'Choose from a list of common OIDC providers or build your own.',
 	'name' => 'Name',
     'name_desc' => 'The name of the Identity Provider.',
     'provider' => 'Provider',
@@ -50,8 +53,14 @@ $lang = array(
 	'logout_url_desc' => 'If provided, the user will be taken to this URL when attempting to logout.',
 	'logout_url_id_token' => 'Append ID Token',
     'logout_url_id_token_desc' => 'Add member\'s ID token to the end of the logout URL.',
-	'logout_url_id_token_parameter' => 'ID Token Paramter',
+	'logout_url_id_token_parameter' => 'ID Token Parameter',
     'logout_url_id_token_parameter_desc' => 'The name of the parameter the ID token will be set as within the logout URL',
+
+    // Predefined Configs
+	'okta_api_key' => 'Okta API Key',
+    'okta_api_key_desc' => 'Enter your Okta API key to interact with the REST API.',
+    'auth0_api_key' => 'Auth0 API Key',
+	'auth0_api_key_desc' => 'Enter your Auth0 API key to interact with the Management and Authentication API.',
 
     // Errors
     'oidc_error' => 'Error',
@@ -65,5 +74,13 @@ $lang = array(
     'oidc_error_message' => 'If this error continues to happen, please contact one our administrators for additional assistance.',
     'oidc_error_try_again' => 'Try Again',
     'oidc_error_login_handler_disabled' => 'The OIDC Login Handler has not been created or it is not enabled. Please enable the Login Handler to continue.',
-	'oidc_error_test' => 'Your OIDC Identity Provider configuration settings are not correct. Please re-check them and try again.'
+	'oidc_error_test' => 'Your OIDC Identity Provider configuration settings are not correct. Please re-check them and try again.',
+
+	// Tasks
+	'key' => 'Task',
+	'last_run' => 'Last Time Run',
+	'task_table_task' => 'Task',
+	'task_table_message' => 'Message',
+	'task_table_code' => 'Code',
+	'task_table_time' => 'Time',
 );

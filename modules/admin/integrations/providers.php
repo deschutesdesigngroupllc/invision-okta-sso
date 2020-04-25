@@ -17,7 +17,7 @@ class _providers extends \IPS\Node\Controller
 	/**
 	 * Node Class
 	 */
-	protected $nodeClass = 'IPS\oidc\Integration\Okta';
+	protected $nodeClass = 'IPS\oidc\Integration\Provider';
 	
 	/**
 	 * Execute

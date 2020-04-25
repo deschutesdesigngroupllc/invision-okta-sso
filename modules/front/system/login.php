@@ -55,11 +55,7 @@ class _login extends \IPS\Dispatcher\Controller
 	            $provider = \IPS\oidc\Integration\Provider::load( $handler->settings['oidc_provider'] );
 
                 // Start authentication flow
-                $oidc = new OpenIDConnectClient(
-                	$provider->getProvider(),
-	                $provider->getClientId(),
-	                $provider->getClientSecret()
-                );
+                $oidc = new OpenIDConnectClient( $provider->getProvider(), $provider->getClientId(), $provider->getClientSecret() );
 
                 // Add scopes
                 $oidc->addScope( $provider->getScopes() );
