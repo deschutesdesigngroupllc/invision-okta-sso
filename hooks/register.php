@@ -15,19 +15,27 @@ class oidc_hook_register extends _HOOK_CLASS_
 	 */
 	protected function manage()
 	{
-	    // Do we have a specific registration url
-		$url = \IPS\oidc\Manager\Configuration::i()->loginHandler->settings['oidc_register_url'];
-        if ( isset( $url ) AND $url != NULL )
+		// Try and get logout url
+		try
 		{
-			// Redirect to registration link
-			\IPS\Output::i()->redirect( \IPS\Http\Url::external( $url ) );
+			// Load provider
+			$provider = \IPS\oidc\Integration\Provider::load( \IPS\oidc\Manager\Configuration::i()->loginHandler->settings[ 'oidc_provider' ] );
+
+			// Do we have a specific registration url
+			if ( $provider->getRegistrationUrl() )
+			{
+				// Compose our registration URL
+				$register = \IPS\Http\Url::external( $provider->getRegistrationUrl() );
+
+				// Redirect to registration link
+				\IPS\Output::i()->redirect( \IPS\Http\Url::external( $register ) );
+			}
 		}
 
-        // No specific link
-		else
-		{
-			// Redirect to login page
-			\IPS\Output::i()->redirect( \IPS\Http\Url::internal( 'app=oidc&module=system&controller=login', 'front', 'oidc_login' ) );
-		}
+		// Unable to load provider
+        catch ( \OutOfRangeException $exception ) {}
+
+        // Redirect to login page
+        \IPS\Output::i()->redirect( \IPS\Http\Url::internal( 'app=oidc&module=system&controller=login', 'front', 'oidc_login' ) );
     }
 }

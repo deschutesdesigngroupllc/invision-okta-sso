@@ -129,8 +129,8 @@ class _Provider extends \IPS\Node\Model implements \IPS\oidc\Integration\Factory
 		$form->add( new \IPS\Helpers\Form\Text( 'client_id', $this->client_id ? $this->client_id : NULL, TRUE ) );
 		$form->add( new \IPS\Helpers\Form\Text( 'client_secret', $this->client_secret ? $this->client_secret : NULL, TRUE ) );
 		$form->add( new \IPS\Helpers\Form\Stack( 'scopes', $this->scopes ? json_decode( $this->scopes, TRUE ) : array(), TRUE ) );
-		$form->add( new \IPS\Helpers\Form\YesNo( 'verify_host', $this->verify_host ? $this->verify_host : TRUE, TRUE ) );
-		$form->add( new \IPS\Helpers\Form\YesNo( 'verify_peer', $this->verify_peer ? $this->verify_peer : TRUE, TRUE ) );
+		$form->add( new \IPS\Helpers\Form\YesNo( 'verify_host', $this->verify_host, TRUE ) );
+		$form->add( new \IPS\Helpers\Form\YesNo( 'verify_peer', $this->verify_peer, TRUE ) );
 		$cert = $this->certificate ? \IPS\File::get( 'Certificate', $this->certificate_url ) : NULL;
 		$form->add( new \IPS\Helpers\Form\Upload( 'certificate', $cert, FALSE, array( 'storageExtension' => 'Certificate', 'obscure' => FALSE, 'storageContainer' => 'certificates', 'multiple' => FALSE, 'allowedFileTypes' => array( 'cer', 'p12', 'pem' ) ) ) );
 		$form->add( new \IPS\Helpers\Form\Text( 'register_url', $this->register_url ? $this->register_url : NULL, FALSE ) );
@@ -268,6 +268,17 @@ class _Provider extends \IPS\Node\Model implements \IPS\oidc\Integration\Factory
 	{
 		// Return the logout url
 		return $this->logout_url;
+	}
+
+	/**
+	 * Get the registration URL
+	 *
+	 * @return mixed
+	 */
+	public function getRegistrationUrl()
+	{
+		// Return the registration url
+		return $this->register_url;
 	}
 
 	/**

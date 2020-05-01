@@ -13,4 +13,5 @@ interface Factory
 	public function getCertificate();
 	public function getCertificatePath();
 	public function getLogoutUrl();
+	public function getRegistrationUrl();
 }
