@@ -1,1 +1,24 @@
-[]
+{
+    "integrations": {
+        "providers": {
+            "tab": "oidc",
+            "controller": "providers",
+            "do": "",
+            "restriction": "providers_manage"
+        },
+        "tasks": {
+            "tab": "oidc",
+            "controller": "tasks",
+            "do": "",
+            "restriction": "tasks_manage"
+        }
+    },
+    "system": {
+        "handlers": {
+            "tab": "oidc",
+            "controller": "handlers",
+            "do": "",
+            "restriction": null
+        }
+    }
+}

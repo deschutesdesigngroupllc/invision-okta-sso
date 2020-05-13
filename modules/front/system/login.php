@@ -78,7 +78,7 @@ class _login extends \IPS\Dispatcher\Controller
 	            $oidc->authenticate();
 
 	            // Process the login
-				\IPS\oidc\Manager\Configuration::i()->processLogin( $oidc );
+				\IPS\oidc\Manager\Configuration::i()->processLogin( $oidc, $provider );
             }
 
             // Catch our errors

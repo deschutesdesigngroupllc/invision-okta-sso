@@ -1,9 +1,18 @@
 {
-    "admin": [],
-    "front": {
+    "admin": {
+        "integrations": {
+            "default_controller": "",
+            "protected": 0
+        },
         "system": {
             "default_controller": "",
             "protected": false
+        }
+    },
+    "front": {
+        "system": {
+            "default_controller": "",
+            "protected": 0
         }
     }
 }

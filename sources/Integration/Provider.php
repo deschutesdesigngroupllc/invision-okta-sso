@@ -135,7 +135,8 @@ class _Provider extends \IPS\Node\Model implements \IPS\oidc\Integration\Factory
 		$form->add( new \IPS\Helpers\Form\Upload( 'certificate', $cert, FALSE, array( 'storageExtension' => 'Certificate', 'obscure' => FALSE, 'storageContainer' => 'certificates', 'multiple' => FALSE, 'allowedFileTypes' => array( 'cer', 'p12', 'pem' ) ) ) );
 		$form->add( new \IPS\Helpers\Form\Text( 'register_url', $this->register_url ? $this->register_url : NULL, FALSE ) );
 		$form->add( new \IPS\Helpers\Form\Text( 'logout_url', $this->logout_url ? $this->logout_url : NULL, FALSE ) );
-		$form->add( new \IPS\Helpers\Form\YesNo( 'logout_url_id_token', $this->logout_url_id_token ? $this->logout_url_id_token : FALSE, FALSE, array( 'togglesOn' => array( 'logout_url_id_token_parameter' ) ) ) );
+		$form->add( new \IPS\Helpers\Form\YesNo( 'remember_me', $this->remember_me, TRUE ) );
+		$form->add( new \IPS\Helpers\Form\YesNo( 'logout_url_id_token', $this->logout_url_id_token, FALSE, array( 'togglesOn' => array( 'logout_url_id_token_parameter' ) ) ) );
 		$form->add( new \IPS\Helpers\Form\Text( 'logout_url_id_token_parameter', $this->logout_url_id_token_parameter ? $this->logout_url_id_token_parameter : NULL, FALSE, array(), NULL, NULL, NULL, 'logout_url_id_token_parameter' ) );
 
 		// Predefined Configs

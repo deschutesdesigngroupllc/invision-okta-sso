@@ -45,7 +45,7 @@ class _Configuration extends \IPS\Patterns\Singleton
 	/**
 	 * @param  OpenIDConnectClient  $oidc
 	 */
-    public function processLogin( OpenIDConnectClient $oidc )
+    public function processLogin( OpenIDConnectClient $oidc, \IPS\oidc\Integration\Provider $provider )
     {
 	    // Check if we have someone logged in already
 	    if ( \IPS\Member::loggedIn()->member_id )
@@ -91,7 +91,7 @@ class _Configuration extends \IPS\Patterns\Singleton
 	    \IPS\Db::i()->insert( 'oidc_members', array( 'member_id' => $member->member_id, 'sub' => $token->sub, 'id_token' => $oidc->getIdToken(), 'access_token' => $oidc->getAccessToken() ), TRUE );
 
 	    // Create login success method
-	    $success = new \IPS\Login\Success( $member, $this->loginHandler, FALSE, FALSE );
+	    $success = new \IPS\Login\Success( $member, $this->loginHandler, $provider->remember_me ? TRUE : FALSE, FALSE );
 	    $success->process();
 
 	    // Redirect to previous page

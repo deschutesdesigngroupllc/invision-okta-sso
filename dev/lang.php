@@ -52,9 +52,11 @@ $lang = array(
 	'logout_url' => 'Logout URL',
 	'logout_url_desc' => 'If provided, the user will be taken to this URL when attempting to logout.',
 	'logout_url_id_token' => 'Append ID Token',
-    'logout_url_id_token_desc' => 'Add member\'s ID token to the end of the logout URL.',
+    'logout_url_id_token_desc' => 'Attach the member\'s ID token to the end of the logout URL. You can specify the parameter below.',
 	'logout_url_id_token_parameter' => 'ID Token Parameter',
-    'logout_url_id_token_parameter_desc' => 'The name of the parameter the ID token will be set as within the logout URL',
+    'logout_url_id_token_parameter_desc' => 'The name of the parameter the ID token will be set as within the logout URL.',
+    'remember_me' => 'Remember Me',
+    'remember_me_desc' => 'Persist login sessions when a browser is closed.',
 
     // Predefined Configs
 	'okta_api_key' => 'Okta API Key',

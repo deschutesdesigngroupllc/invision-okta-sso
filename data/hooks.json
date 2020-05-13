@@ -18,5 +18,9 @@
     "userBar": {
         "type": "S",
         "class": "\\IPS\\Theme\\class_core_front_global"
+    },
+    "member": {
+        "type": "C",
+        "class": "\\IPS\\Member"
     }
 }

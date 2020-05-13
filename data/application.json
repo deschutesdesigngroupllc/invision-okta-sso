@@ -1,5 +1,5 @@
 {
-    "application_title": "OIDC Sign-On Integration",
+    "application_title": "OIDC Single Sign-On Integration (SSO)",
     "app_author": "Deschutes Design Group LLC",
     "app_directory": "oidc",
     "app_protected": 0,
