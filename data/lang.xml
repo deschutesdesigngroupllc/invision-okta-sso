@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <language>
- <app key="oidc" version="10001">
+ <app key="oidc" version="10002">
   <word key="__app_oidc" js="0">OIDC Single Sign-On Integration (SSO)</word>
   <word key="menutab__oidc" js="0">OIDC SSO</word>
   <word key="menutab__oidc_icon" js="0">sign-in</word>

@@ -57,6 +57,20 @@
                 "zerofill": false,
                 "auto_increment": false,
                 "binary": false
+            },
+            "session_id": {
+                "name": "session_id",
+                "type": "MEDIUMTEXT",
+                "length": null,
+                "decimals": null,
+                "values": null,
+                "allow_null": true,
+                "default": null,
+                "comment": "",
+                "unsigned": false,
+                "zerofill": false,
+                "auto_increment": false,
+                "binary": false
             }
         },
         "indexes": {
