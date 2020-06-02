@@ -87,12 +87,12 @@ class _Configuration extends \IPS\Patterns\Singleton
 		    $member = $this->getMember( $email );
 	    }
 
-	    // Update their SSO login link
-	    \IPS\Db::i()->insert( 'oidc_members', array( 'member_id' => $member->member_id, 'sub' => $token->sub, 'id_token' => $oidc->getIdToken(), 'access_token' => $oidc->getAccessToken() ), TRUE );
-
 	    // Create login success method
 	    $success = new \IPS\Login\Success( $member, $this->loginHandler, $provider->remember_me ? TRUE : FALSE, FALSE );
 	    $success->process();
+
+	    // Update their SSO login link
+	    \IPS\Db::i()->insert( 'oidc_members', array( 'member_id' => $member->member_id, 'sub' => $token->sub, 'id_token' => $oidc->getIdToken(), 'access_token' => $oidc->getAccessToken(), 'session_id' => session_id() ), TRUE );
 
 	    // Redirect to previous page
 	    \IPS\Output::i()->redirect( \IPS\Http\Url::internal( '' )->setQueryString( '_fromLogin', 1 ) );

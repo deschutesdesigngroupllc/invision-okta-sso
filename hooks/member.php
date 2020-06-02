@@ -19,7 +19,7 @@ class oidc_hook_member extends _HOOK_CLASS_
 	    try
 	    {
             // Load the SSO link
-            $link = \IPS\Db::i()->select( '*', 'oidc_members', array( 'member_id' => $this->member_id ) )->first();
+            $link = \IPS\Db::i()->select( '*', 'oidc_members', array( 'member_id=?', $this->member_id ) )->first();
 
             // Return the link
             return $link;
