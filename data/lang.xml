@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <language>
- <app key="okta" version="10002">
+ <app key="okta" version="10003">
   <word key="__app_okta" js="0">Single Sign-On with Okta (SSO)</word>
   <word key="menutab__okta" js="0">Single Sign-On</word>
   <word key="menutab__okta_icon" js="0">sign-in</word>
@@ -49,10 +49,6 @@
   <word key="logout_url_id_token_parameter_desc" js="0">The name of the parameter the ID token will be set as within the logout URL.</word>
   <word key="remember_me" js="0">Remember Me</word>
   <word key="remember_me_desc" js="0">Persist login sessions when a browser is closed.</word>
-  <word key="okta_api_key" js="0">Okta API Key</word>
-  <word key="okta_api_key_desc" js="0">Enter your Okta API key to interact with the REST API.</word>
-  <word key="auth0_api_key" js="0">Auth0 API Key</word>
-  <word key="auth0_api_key_desc" js="0">Enter your Auth0 API key to interact with the Management and Authentication API.</word>
   <word key="okta_error" js="0">Error</word>
   <word key="okta_error_no_id_token" js="0">No ID token was returned with the OAuth authorization flow. Please contact your system administrator for more assistance.</word>
   <word key="okta_error_no_remote_id" js="0">No user ID was found in your ID token. Please contact your system administrator for more assistance.</word>
