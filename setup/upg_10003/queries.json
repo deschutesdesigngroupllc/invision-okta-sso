@@ -1,0 +1,16 @@
+{
+    "1": {
+        "method": "dropTable",
+        "params": [
+            "oidc_tasks",
+            true
+        ]
+    },
+    "2": {
+        "method": "dropTable",
+        "params": [
+            "oidc_tasks_logs",
+            true
+        ]
+    }
+}

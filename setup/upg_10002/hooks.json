@@ -1,0 +1,12 @@
+{
+    "added": [
+        "loginHandlers",
+        "login",
+        "logout",
+        "register",
+        "userBar",
+        "member"
+    ],
+    "edited": [],
+    "removed": []
+}

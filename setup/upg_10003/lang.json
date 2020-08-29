@@ -1,0 +1,17 @@
+{
+    "normal": {
+        "added": [],
+        "edited": [],
+        "removed": [
+            "okta_api_key",
+            "okta_api_key_desc",
+            "auth0_api_key",
+            "auth0_api_key_desc"
+        ]
+    },
+    "js": {
+        "added": [],
+        "edited": [],
+        "removed": []
+    }
+}
