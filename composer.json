@@ -1,6 +1,6 @@
 {
   "name": "deschutesdesigngroupllc/okta-sso-ipb",
-  "description": "A plug and play Single Sign-On (SSO) application for Invision Power Board powered by Auth0.",
+  "description": "A plug and play Single Sign-On (SSO) application for Invision Power Board powered by Okta.",
   "keywords": [
     "ipb",
     "sso",
@@ -17,7 +17,7 @@
   ],
   "homepage": "https://www.deschutesdesigngroup.com/",
   "require": {
-    "jumbojett/openid-connect-php": "^0.8.0",
+    "jumbojett/openid-connect-php": "^v0.9.1",
     "guzzlehttp/guzzle" : "^6"
   },
   "config": {
