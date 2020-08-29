@@ -35,10 +35,10 @@ class okta_hook_logout extends _HOOK_CLASS_
 				$logout = \IPS\Http\Url::external( $provider->getLogoutUrl() );
 
 				// If we are appending the ID token
-				if ( $provider->logout_url_id_token AND $member->oidcLoginLink() )
+				if ( $member->oidcLoginLink() )
 				{
 					// Add our ID token to the URL
-					$logout = \IPS\Http\Url::external( $provider->getLogoutUrl() )->setQueryString( array( $provider->logout_url_id_token_parameter => $member->oidcLoginLink()['id_token'] ) );
+					$logout = \IPS\Http\Url::external( $provider->getLogoutUrl() )->setQueryString( array( 'id_token_hint' => $member->oidcLoginLink()['id_token'] ) );
 				}
 
 				// Redirect
