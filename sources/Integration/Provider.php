@@ -291,7 +291,7 @@ class _Provider extends \IPS\Node\Model implements \IPS\okta\Integration\Factory
 		// If we got a response
 		if ( $response->getStatusCode() == 200 AND $response->getBody() )
 		{
-			// Test past
+			// Test passed
 			return TRUE;
 		}
 
