@@ -14,13 +14,6 @@ if ( !\defined( '\IPS\SUITE_UNIQUE_KEY' ) )
 class _Provider extends \IPS\Node\Model implements \IPS\okta\Integration\Factory
 {
 	/**
-	 * List of OIDC providers
-	 */
-	const OIDC_PROVIDER_OKTA = 'okta';
-	const OIDC_PROVIDER_AUTH0 = 'auth0';
-	const OIDC_PROVIDER_CUSTOM = 'custom';
-
-	/**
 	 * [ActiveRecord] Multiton Store
 	 *
 	 * @var string
