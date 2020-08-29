@@ -1,18 +1,17 @@
 <?php
 
-namespace IPS\oidc\Integration;
-
-/* To prevent PHP errors (extending class does not exist) revealing path */
+namespace IPS\okta\Integration;
 
 use GuzzleHttp\Client;
 
+/* To prevent PHP errors (extending class does not exist) revealing path */
 if ( !\defined( '\IPS\SUITE_UNIQUE_KEY' ) )
 {
 	header( ( isset( $_SERVER['SERVER_PROTOCOL'] ) ? $_SERVER['SERVER_PROTOCOL'] : 'HTTP/1.0' ) . ' 403 Forbidden' );
 	exit;
 }
 
-class _Provider extends \IPS\Node\Model implements \IPS\oidc\Integration\Factory
+class _Provider extends \IPS\Node\Model implements \IPS\okta\Integration\Factory
 {
 	/**
 	 * List of OIDC providers
@@ -33,7 +32,7 @@ class _Provider extends \IPS\Node\Model implements \IPS\oidc\Integration\Factory
 	 *
 	 * @var string
 	 */
-	public static $databaseTable = 'oidc_integrations';
+	public static $databaseTable = 'okta_integrations';
 
 	/**
 	 * [ActiveRecord] Database Prefix
@@ -62,9 +61,9 @@ class _Provider extends \IPS\Node\Model implements \IPS\oidc\Integration\Factory
 	 * @var array
 	 */
 	protected static $restrictions = array(
-		'app' => 'oidc',
+		'app' => 'okta',
 		'module' => 'integrations',
-		'prefix' => 'integration_'
+		'prefix' => 'providers_'
 	);
 
 	/**
@@ -122,26 +121,19 @@ class _Provider extends \IPS\Node\Model implements \IPS\oidc\Integration\Factory
 		// Form
 		$form->addHeader( 'header' );
 		$form->addMessage( 'message' );
-		$form->addMessage( \IPS\Member::loggedIn()->language()->addToStack( 'oidc_login_handler_info', FALSE, array( 'sprintf' => array( \IPS\oidc\Manager\Configuration::i()->redirectUrl ) ) ) );
-		$form->add( new \IPS\Helpers\Form\Select( 'company', $this->company ? $this->company : NULL, TRUE, array( 'options' => array( static::OIDC_PROVIDER_CUSTOM => 'Custom', static::OIDC_PROVIDER_AUTH0 => 'Auth0', static::OIDC_PROVIDER_OKTA => 'Okta' ), 'toggles' => array( static::OIDC_PROVIDER_AUTH0 => array( 'auth0_api_key'), static::OIDC_PROVIDER_OKTA => array( 'okta_api_key' ) ) ) ) );
-		$form->add( new \IPS\Helpers\Form\Text( 'name', $this->name ? $this->name : NULL, TRUE ) );
-		$form->add( new \IPS\Helpers\Form\Text( 'provider', $this->provider ? $this->provider : NULL, TRUE ) );
+		$form->addMessage( \IPS\Member::loggedIn()->language()->addToStack( 'okta_login_handler_info', FALSE, array( 'sprintf' => array( \IPS\okta\Manager\Configuration::i()->redirectUrl ) ) ) );
+		$form->add( new \IPS\Helpers\Form\Text( 'name', $this->name ? $this->name : NULL, TRUE, array( 'placeholder' => 'Okta' ) ) );
+		$form->add( new \IPS\Helpers\Form\Text( 'provider', $this->provider ? $this->provider : NULL, TRUE, array( 'placeholder' => 'https://yourcompany.okta.com' )) );
 		$form->add( new \IPS\Helpers\Form\Text( 'client_id', $this->client_id ? $this->client_id : NULL, TRUE ) );
 		$form->add( new \IPS\Helpers\Form\Text( 'client_secret', $this->client_secret ? $this->client_secret : NULL, TRUE ) );
 		$form->add( new \IPS\Helpers\Form\Stack( 'scopes', $this->scopes ? json_decode( $this->scopes, TRUE ) : array(), TRUE ) );
 		$form->add( new \IPS\Helpers\Form\YesNo( 'verify_host', $this->verify_host, TRUE ) );
 		$form->add( new \IPS\Helpers\Form\YesNo( 'verify_peer', $this->verify_peer, TRUE ) );
 		$cert = $this->certificate ? \IPS\File::get( 'Certificate', $this->certificate_url ) : NULL;
-		$form->add( new \IPS\Helpers\Form\Upload( 'certificate', $cert, FALSE, array( 'storageExtension' => 'Certificate', 'obscure' => FALSE, 'storageContainer' => 'certificates', 'multiple' => FALSE, 'allowedFileTypes' => array( 'cer', 'p12', 'pem' ) ) ) );
+		$form->add( new \IPS\Helpers\Form\Upload( 'certificate', $cert, FALSE, array( 'storageExtension' => 'okta_Certificate', 'obscure' => FALSE, 'storageContainer' => 'certificates', 'multiple' => FALSE, 'allowedFileTypes' => array( 'cer', 'p12', 'pem' ) ) ) );
 		$form->add( new \IPS\Helpers\Form\Text( 'register_url', $this->register_url ? $this->register_url : NULL, FALSE ) );
 		$form->add( new \IPS\Helpers\Form\Text( 'logout_url', $this->logout_url ? $this->logout_url : NULL, FALSE ) );
 		$form->add( new \IPS\Helpers\Form\YesNo( 'remember_me', $this->remember_me, TRUE ) );
-		$form->add( new \IPS\Helpers\Form\YesNo( 'logout_url_id_token', $this->logout_url_id_token, FALSE, array( 'togglesOn' => array( 'logout_url_id_token_parameter' ) ) ) );
-		$form->add( new \IPS\Helpers\Form\Text( 'logout_url_id_token_parameter', $this->logout_url_id_token_parameter ? $this->logout_url_id_token_parameter : NULL, FALSE, array(), NULL, NULL, NULL, 'logout_url_id_token_parameter' ) );
-
-		// Predefined Configs
-		$form->add( new \IPS\Helpers\Form\Text( 'okta_api_key', $this->okta_api_key ? $this->okta_api_key : NULL, FALSE, array(), NULL, NULL, NULL, 'okta_api_key' ) );
-		$form->add( new \IPS\Helpers\Form\Text( 'auth0_api_key', $this->auth0_api_key ? $this->auth0_api_key : NULL, FALSE, array(), NULL, NULL, NULL, 'auth0_api_key' ) );
 	}
 
 	/**

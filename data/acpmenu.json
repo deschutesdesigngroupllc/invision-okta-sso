@@ -1,21 +1,15 @@
 {
     "integrations": {
         "providers": {
-            "tab": "oidc",
+            "tab": "okta",
             "controller": "providers",
             "do": "",
             "restriction": "providers_manage"
-        },
-        "tasks": {
-            "tab": "oidc",
-            "controller": "tasks",
-            "do": "",
-            "restriction": "tasks_manage"
         }
     },
     "system": {
         "handlers": {
-            "tab": "oidc",
+            "tab": "okta",
             "controller": "handlers",
             "do": "",
             "restriction": null

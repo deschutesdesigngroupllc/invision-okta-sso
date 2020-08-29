@@ -3,42 +3,46 @@
 $lang = array(
 
     // Application
-	'__app_oidc'	=> "OIDC Single Sign-On Integration (SSO)",
+	'__app_okta'	=> "Single Sign-On with Okta (SSO)",
 
     // Menu
-	'menutab__oidc' => 'OIDC SSO',
-    'menutab__oidc_icon' => 'sign-in',
-    'menu__oidc_integrations' => 'Integrations',
-	'menu__oidc_integrations_providers' => 'Identity Providers',
-	'menu__oidc_integrations_tasks' => 'Tasks',
-	'menu__oidc_system' => 'System',
-    'menu__oidc_system_handlers' => 'Login Handlers',
+	'menutab__okta' => 'Single Sign-On',
+    'menutab__okta_icon' => 'sign-in',
+    'menu__okta_integrations' => 'Integrations',
+	'menu__okta_integrations_providers' => 'Identity Providers',
+	'menu__okta_system' => 'System',
+    'menu__okta_system_handlers' => 'Login Handlers',
 
     // Modules
-    'module__oidc_system' => 'System',
+    'module__okta_system' => 'System',
+
+    // ACP Restrictions
+	'r__providers' => 'Identity Providers',
+	'r__providers_manage' => 'Can view identity providers?',
+    'r__providers_add' => 'Can add an identity provider?',
+	'r__providers_edit' => 'Can edit an identity provider?',
+	'r__providers_delete' => 'Can delete an identity provider?',
 
     // Login Handler
-    'oidc_login' => 'Login with OIDC',
-    'oidc_login_success' => 'You have successfully logged in!',
-    'oidc_login_handler' => 'OIDC Single Sign-On Integration',
-    'oidc_login_handler_settings' => 'OIDC Single Sign-On Settings',
-    'oidc_login_handler_info' => 'The Redirect URI to use is <code>%s</code>',
-    'oidc_provider' => 'Identity Provider',
-    'oidc_provider_desc' => 'Choose an identity provider from the list to perform the OIDC authentication/authorization.',
+    'okta_login' => 'Login with Okta',
+    'okta_login_success' => 'You have successfully logged in!',
+    'okta_login_handler' => 'Single Sign-On with Okta',
+    'okta_login_handler_settings' => 'Okta Single Sign-On (SSO) Settings',
+    'okta_login_handler_info' => 'The Redirect URI to use is <code>%s</code>',
+    'okta_provider' => 'Identity Provider',
+    'okta_provider_desc' => 'Choose an identity provider from the list to perform the authentication/authorization.',
 
     // ACP Form
 	'header' => 'Identity Provider Configuration',
-	'message' => 'Once you\'ve created your client application in your OIDC provider, enter the credentials here. This application works by auto discovering your Open ID Connect Configuration located at https://your_provider_.com/.well-known/openid-configuration. If your application is OIDC compliant, this file must be present. If you receive an error about failure to auto-discover, please contact your OIDC application technical support to have them remedy the issue.',
-	'company' => 'Pre-Defined Configurations',
-	'company_desc' => 'Choose from a list of common OIDC providers or build your own.',
+	'message' => 'Once you\'ve created your client application in Okta, enter the credentials here. This application works by auto discovering your Open ID Connect Configuration located at https://your_provider_.com/.well-known/openid-configuration. If your application is OIDC compliant, this file must be present. If you receive an error about failure to auto-discover, please contact your OIDC application technical support to have them remedy the issue.',
 	'name' => 'Name',
     'name_desc' => 'The name of the Identity Provider.',
     'provider' => 'Provider',
-    'provider_desc' => 'Also known as the OIDC issuer.',
+    'provider_desc' => 'Also known as the Okta issuer.',
     'client_id' => 'Client ID',
-    'client_id_desc' => 'Your OIDC Client ID found in your client application settings.',
+    'client_id_desc' => 'Your Okta Client ID found in your client application settings.',
     'client_secret' => 'Client Secret',
-    'client_secret_desc' => 'Your OIDC Client Secret found in your client application settings.',
+    'client_secret_desc' => 'Your Okta Client Secret found in your client application settings.',
 	'scopes' => 'Scopes',
     'scopes_desc' => 'Scopes to request. You must at least request the email scope to associate an identity with their member profile.',
 	'verify_host' => 'Verify Host SSL',
@@ -58,31 +62,17 @@ $lang = array(
     'remember_me' => 'Remember Me',
     'remember_me_desc' => 'Persist login sessions when a browser is closed.',
 
-    // Predefined Configs
-	'okta_api_key' => 'Okta API Key',
-    'okta_api_key_desc' => 'Enter your Okta API key to interact with the REST API.',
-    'auth0_api_key' => 'Auth0 API Key',
-	'auth0_api_key_desc' => 'Enter your Auth0 API key to interact with the Management and Authentication API.',
-
     // Errors
-    'oidc_error' => 'Error',
-    'oidc_error_no_id_token' => 'No ID token was returned with the OAuth authorization flow. Please contact your system administrator for more assistance.',
-    'oidc_error_no_remote_id' => 'No user ID was found in your ID token. Please contact your system administrator for more assistance.',
-    'oidc_error_no_email' => 'No email was found in your ID token. Please contact your system administrator for more assistance.',
-    'oidc_error_member_not_found_link' => 'Unable to find the member your account is linked with.',
-    'oidc_error_invalid_token' => 'The ID token associated with your account is invalid.',
-    'oidc_error_token_not_found' => 'Unable to locate the ID token associated with your account.',
-    'oidc_error_title' => 'Oops, there\'s been an error!',
-    'oidc_error_message' => 'If this error continues to happen, please contact one our administrators for additional assistance.',
-    'oidc_error_try_again' => 'Try Again',
-    'oidc_error_login_handler_disabled' => 'The OIDC Login Handler has not been created or it is not enabled. Please enable the Login Handler to continue.',
-	'oidc_error_test' => 'Your OIDC Identity Provider configuration settings are not correct. Please re-check them and try again.',
-
-	// Tasks
-	'key' => 'Task',
-	'last_run' => 'Last Time Run',
-	'task_table_task' => 'Task',
-	'task_table_message' => 'Message',
-	'task_table_code' => 'Code',
-	'task_table_time' => 'Time',
+    'okta_error' => 'Error',
+    'okta_error_no_id_token' => 'No ID token was returned with the OAuth authorization flow. Please contact your system administrator for more assistance.',
+    'okta_error_no_remote_id' => 'No user ID was found in your ID token. Please contact your system administrator for more assistance.',
+    'okta_error_no_email' => 'No email was found in your ID token. Please contact your system administrator for more assistance.',
+    'okta_error_member_not_found_link' => 'Unable to find the member your account is linked with.',
+    'okta_error_invalid_token' => 'The ID token associated with your account is invalid.',
+    'okta_error_token_not_found' => 'Unable to locate the ID token associated with your account.',
+    'okta_error_title' => 'Oops, there\'s been an error!',
+    'okta_error_message' => 'If this error continues to happen, please contact one our administrators for additional assistance.',
+    'okta_error_try_again' => 'Try Again',
+    'okta_error_login_handler_disabled' => 'The Okta Login Handler has not been created or it is not enabled. Please enable the Login Handler to continue.',
+	'okta_error_test' => 'Your Okta Identity Provider configuration settings are not correct. Please re-check them and try again.',
 );

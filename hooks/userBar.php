@@ -6,7 +6,7 @@ if ( !\defined( '\IPS\SUITE_UNIQUE_KEY' ) )
 	exit;
 }
 
-class oidc_hook_userBar extends _HOOK_CLASS_
+class okta_hook_userBar extends _HOOK_CLASS_
 {
 
 /* !Hook Data - DO NOT REMOVE */
@@ -18,7 +18,7 @@ public static function hookData() {
     array (
       'selector' => '#elUserSignIn',
       'type' => 'replace',
-      'content' => '<a href="{url=\'app=oidc&module=system&controller=login\'}" id="elUserSignIn">{lang="sign_in"}  <i class="fa fa-caret-down"></i></a>',
+      'content' => '<a href="{url=\'app=okta&module=system&controller=login\'}" id="elUserSignIn">{lang="sign_in"}  <i class="fa fa-caret-down"></i></a>',
     ),
   ),
 ), parent::hookData() );

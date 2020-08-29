@@ -6,7 +6,7 @@ if ( !\defined( '\IPS\SUITE_UNIQUE_KEY' ) )
 	exit;
 }
 
-class oidc_hook_login extends _HOOK_CLASS_
+class okta_hook_login extends _HOOK_CLASS_
 {
 	/**
 	 * Log In
@@ -16,6 +16,6 @@ class oidc_hook_login extends _HOOK_CLASS_
 	protected function manage()
 	{
 		// Redirect to login page
-        \IPS\Output::i()->redirect( \IPS\Http\Url::internal( 'app=oidc&module=system&controller=login', 'front', 'oidc_login' ) );
+        \IPS\Output::i()->redirect( \IPS\Http\Url::internal( 'app=okta&module=system&controller=login', 'front', 'okta_login' ) );
 	}
 }

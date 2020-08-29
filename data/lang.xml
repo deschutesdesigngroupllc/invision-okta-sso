@@ -1,34 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <language>
- <app key="oidc" version="10002">
-  <word key="__app_oidc" js="0">OIDC Single Sign-On Integration (SSO)</word>
-  <word key="menutab__oidc" js="0">OIDC SSO</word>
-  <word key="menutab__oidc_icon" js="0">sign-in</word>
-  <word key="menu__oidc_integrations" js="0">Integrations</word>
-  <word key="menu__oidc_integrations_providers" js="0">Identity Providers</word>
-  <word key="menu__oidc_integrations_tasks" js="0">Tasks</word>
-  <word key="menu__oidc_system" js="0">System</word>
-  <word key="menu__oidc_system_handlers" js="0">Login Handlers</word>
-  <word key="module__oidc_system" js="0">System</word>
-  <word key="oidc_login" js="0">Login with OIDC</word>
-  <word key="oidc_login_success" js="0">You have successfully logged in!</word>
-  <word key="oidc_login_handler" js="0">OIDC Single Sign-On Integration</word>
-  <word key="oidc_login_handler_settings" js="0">OIDC Single Sign-On Settings</word>
-  <word key="oidc_login_handler_info" js="0"><![CDATA[The Redirect URI to use is <code>%s</code>]]></word>
-  <word key="oidc_provider" js="0">Identity Provider</word>
-  <word key="oidc_provider_desc" js="0">Choose an identity provider from the list to perform the OIDC authentication/authorization.</word>
+ <app key="okta" version="10002">
+  <word key="__app_okta" js="0">Single Sign-On with Okta (SSO)</word>
+  <word key="menutab__okta" js="0">Single Sign-On</word>
+  <word key="menutab__okta_icon" js="0">sign-in</word>
+  <word key="menu__okta_integrations" js="0">Integrations</word>
+  <word key="menu__okta_integrations_providers" js="0">Identity Providers</word>
+  <word key="menu__okta_system" js="0">System</word>
+  <word key="menu__okta_system_handlers" js="0">Login Handlers</word>
+  <word key="module__okta_system" js="0">System</word>
+  <word key="r__providers" js="0">Identity Providers</word>
+  <word key="r__providers_manage" js="0">Can view identity providers?</word>
+  <word key="r__providers_add" js="0">Can add an identity provider?</word>
+  <word key="r__providers_edit" js="0">Can edit an identity provider?</word>
+  <word key="r__providers_delete" js="0">Can delete an identity provider?</word>
+  <word key="okta_login" js="0">Login with Okta</word>
+  <word key="okta_login_success" js="0">You have successfully logged in!</word>
+  <word key="okta_login_handler" js="0">Single Sign-On with Okta</word>
+  <word key="okta_login_handler_settings" js="0">Okta Single Sign-On (SSO) Settings</word>
+  <word key="okta_login_handler_info" js="0"><![CDATA[The Redirect URI to use is <code>%s</code>]]></word>
+  <word key="okta_provider" js="0">Identity Provider</word>
+  <word key="okta_provider_desc" js="0">Choose an identity provider from the list to perform the authentication/authorization.</word>
   <word key="header" js="0">Identity Provider Configuration</word>
-  <word key="message" js="0">Once you've created your client application in your OIDC provider, enter the credentials here. This application works by auto discovering your Open ID Connect Configuration located at https://your_provider_.com/.well-known/openid-configuration. If your application is OIDC compliant, this file must be present. If you receive an error about failure to auto-discover, please contact your OIDC application technical support to have them remedy the issue.</word>
-  <word key="company" js="0">Pre-Defined Configurations</word>
-  <word key="company_desc" js="0">Choose from a list of common OIDC providers or build your own.</word>
+  <word key="message" js="0">Once you've created your client application in Okta, enter the credentials here. This application works by auto discovering your Open ID Connect Configuration located at https://your_provider_.com/.well-known/openid-configuration. If your application is OIDC compliant, this file must be present. If you receive an error about failure to auto-discover, please contact your OIDC application technical support to have them remedy the issue.</word>
   <word key="name" js="0">Name</word>
   <word key="name_desc" js="0">The name of the Identity Provider.</word>
   <word key="provider" js="0">Provider</word>
-  <word key="provider_desc" js="0">Also known as the OIDC issuer.</word>
+  <word key="provider_desc" js="0">Also known as the Okta issuer.</word>
   <word key="client_id" js="0">Client ID</word>
-  <word key="client_id_desc" js="0">Your OIDC Client ID found in your client application settings.</word>
+  <word key="client_id_desc" js="0">Your Okta Client ID found in your client application settings.</word>
   <word key="client_secret" js="0">Client Secret</word>
-  <word key="client_secret_desc" js="0">Your OIDC Client Secret found in your client application settings.</word>
+  <word key="client_secret_desc" js="0">Your Okta Client Secret found in your client application settings.</word>
   <word key="scopes" js="0">Scopes</word>
   <word key="scopes_desc" js="0">Scopes to request. You must at least request the email scope to associate an identity with their member profile.</word>
   <word key="verify_host" js="0">Verify Host SSL</word>
@@ -51,23 +53,17 @@
   <word key="okta_api_key_desc" js="0">Enter your Okta API key to interact with the REST API.</word>
   <word key="auth0_api_key" js="0">Auth0 API Key</word>
   <word key="auth0_api_key_desc" js="0">Enter your Auth0 API key to interact with the Management and Authentication API.</word>
-  <word key="oidc_error" js="0">Error</word>
-  <word key="oidc_error_no_id_token" js="0">No ID token was returned with the OAuth authorization flow. Please contact your system administrator for more assistance.</word>
-  <word key="oidc_error_no_remote_id" js="0">No user ID was found in your ID token. Please contact your system administrator for more assistance.</word>
-  <word key="oidc_error_no_email" js="0">No email was found in your ID token. Please contact your system administrator for more assistance.</word>
-  <word key="oidc_error_member_not_found_link" js="0">Unable to find the member your account is linked with.</word>
-  <word key="oidc_error_invalid_token" js="0">The ID token associated with your account is invalid.</word>
-  <word key="oidc_error_token_not_found" js="0">Unable to locate the ID token associated with your account.</word>
-  <word key="oidc_error_title" js="0">Oops, there's been an error!</word>
-  <word key="oidc_error_message" js="0">If this error continues to happen, please contact one our administrators for additional assistance.</word>
-  <word key="oidc_error_try_again" js="0">Try Again</word>
-  <word key="oidc_error_login_handler_disabled" js="0">The OIDC Login Handler has not been created or it is not enabled. Please enable the Login Handler to continue.</word>
-  <word key="oidc_error_test" js="0">Your OIDC Identity Provider configuration settings are not correct. Please re-check them and try again.</word>
-  <word key="key" js="0">Task</word>
-  <word key="last_run" js="0">Last Time Run</word>
-  <word key="task_table_task" js="0">Task</word>
-  <word key="task_table_message" js="0">Message</word>
-  <word key="task_table_code" js="0">Code</word>
-  <word key="task_table_time" js="0">Time</word>
+  <word key="okta_error" js="0">Error</word>
+  <word key="okta_error_no_id_token" js="0">No ID token was returned with the OAuth authorization flow. Please contact your system administrator for more assistance.</word>
+  <word key="okta_error_no_remote_id" js="0">No user ID was found in your ID token. Please contact your system administrator for more assistance.</word>
+  <word key="okta_error_no_email" js="0">No email was found in your ID token. Please contact your system administrator for more assistance.</word>
+  <word key="okta_error_member_not_found_link" js="0">Unable to find the member your account is linked with.</word>
+  <word key="okta_error_invalid_token" js="0">The ID token associated with your account is invalid.</word>
+  <word key="okta_error_token_not_found" js="0">Unable to locate the ID token associated with your account.</word>
+  <word key="okta_error_title" js="0">Oops, there's been an error!</word>
+  <word key="okta_error_message" js="0">If this error continues to happen, please contact one our administrators for additional assistance.</word>
+  <word key="okta_error_try_again" js="0">Try Again</word>
+  <word key="okta_error_login_handler_disabled" js="0">The Okta Login Handler has not been created or it is not enabled. Please enable the Login Handler to continue.</word>
+  <word key="okta_error_test" js="0">Your Okta Identity Provider configuration settings are not correct. Please re-check them and try again.</word>
  </app>
 </language>

@@ -1,6 +1,6 @@
 <?php
 
-namespace IPS\oidc\Login\Handler;
+namespace IPS\okta\Login\Handler;
 
 /* To prevent PHP errors (extending class does not exist) revealing path */
 
@@ -10,7 +10,7 @@ if ( !\defined( '\IPS\SUITE_UNIQUE_KEY' ) )
     exit;
 }
 
-class _OIDC extends \IPS\Login\Handler
+class _Okta extends \IPS\Login\Handler
 {
     /**
      * @brief    Can we have multiple instances of this handler?
@@ -25,7 +25,7 @@ class _OIDC extends \IPS\Login\Handler
     public static function getTitle()
     {
         // The login handler title
-        return 'oidc_login_handler';
+        return 'okta_login_handler';
     }
 
     /**
@@ -61,10 +61,10 @@ class _OIDC extends \IPS\Login\Handler
     public function acpForm()
     {
     	// Add the OIDC header
-        $return[] = array( 'login_handler_oauth_settings', \IPS\Member::loggedIn()->language()->addToStack( 'oidc_login_handler_info', FALSE, array( 'sprintf' => array( \IPS\oidc\Manager\Configuration::i()->redirectUrl ) ) ) );
+        $return[] = array( 'login_handler_oauth_settings', \IPS\Member::loggedIn()->language()->addToStack( 'okta_login_handler_info', FALSE, array( 'sprintf' => array( \IPS\okta\Manager\Configuration::i()->redirectUrl ) ) ) );
 
 	    // Choose our OIDC provider
-        $return['oidc_provider'] = new \IPS\Helpers\Form\Node( 'oidc_provider', isset( $this->settings['oidc_provider'] ) ? $this->settings['oidc_provider'] : 0, TRUE, array( 'class' => 'IPS\oidc\Integration\Provider', 'subnodes' => FALSE, 'permissionCheck' => function() { return TRUE; } ) );
+        $return['okta_provider'] = new \IPS\Helpers\Form\Node( 'okta_provider', isset( $this->settings['okta_provider'] ) ? $this->settings['okta_provider'] : 0, TRUE, array( 'class' => 'IPS\okta\Integration\Provider', 'subnodes' => FALSE, 'permissionCheck' => function() { return TRUE; } ) );
 
         // Return the form settings
         return $return;
@@ -82,7 +82,7 @@ class _OIDC extends \IPS\Login\Handler
         $return = parent::acpFormSave( $values );
 
         // Set the OIDC provider
-	    $return['oidc_provider'] = $return['oidc_provider']->id;
+	    $return['okta_provider'] = $return['okta_provider']->id;
 
         // Return the settings
         return $return;
@@ -100,13 +100,13 @@ class _OIDC extends \IPS\Login\Handler
 		try
 		{
 			// Call test
-			$test = \IPS\oidc\Integration\Provider::load( $this->settings['oidc_provider'] )->testSettings();
+			$test = \IPS\okta\Integration\Provider::load( $this->settings['okta_provider'] )->testSettings();
 
 			// If test didnt pass
 			if ( !$test )
 			{
 				// Throw error
-				throw new \LogicException( \IPS\Member::loggedIn()->language()->addToStack( 'oidc_error_test' ) );
+				throw new \LogicException(\IPS\Member::loggedIn()->language()->addToStack('okta_error_test'));
 			}
 
 			// Return
@@ -117,7 +117,7 @@ class _OIDC extends \IPS\Login\Handler
 		catch ( \Exception $exception )
 		{
 			// Throw exception
-			throw new \LogicException( \IPS\Member::loggedIn()->language()->addToStack( 'oidc_error_test' ) );
+			throw new \LogicException( \IPS\Member::loggedIn()->language()->addToStack( 'okta_error_test' ) );
 		}
 	}
 

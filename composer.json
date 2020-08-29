@@ -1,10 +1,11 @@
 {
-  "name": "deschutesdesigngroupllc/oidc-sso-ipb",
+  "name": "deschutesdesigngroupllc/okta-sso-ipb",
   "description": "A plug and play Single Sign-On (SSO) application for Invision Power Board powered by Auth0.",
   "keywords": [
     "ipb",
     "sso",
-    "oidc"
+    "oidc",
+    "okta"
   ],
   "authors": [
     {

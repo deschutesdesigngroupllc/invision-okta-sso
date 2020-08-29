@@ -1,6 +1,6 @@
 <?php
 
-namespace IPS\oidc\modules\front\system;
+namespace IPS\okta\modules\front\system;
 
 use Jumbojett\OpenIDConnectClient;
 use Jumbojett\OpenIDConnectClientException;
@@ -27,23 +27,23 @@ class _login extends \IPS\Dispatcher\Controller
         \IPS\Request::i()->setCookie( 'noCache', 1 );
 
         // Set session login
-        \IPS\Session::i()->setLocation( \IPS\Http\Url::internal( 'app=oidc&module=system&controller=login', 'front', 'oidc_login' ), array(), 'loc_logging_in' );
+        \IPS\Session::i()->setLocation( \IPS\Http\Url::internal( 'app=okta&module=system&controller=login', 'front', 'okta_login' ), array(), 'loc_logging_in' );
 
         // Redirect to login page
-        \IPS\Output::i()->redirect( \IPS\Http\Url::internal( 'app=oidc&module=system&controller=login&do=start', 'front', 'oidc_start' ) );
+        \IPS\Output::i()->redirect( \IPS\Http\Url::internal( 'app=okta&module=system&controller=login&do=start', 'front', 'okta_start' ) );
 	}
 
     /**
      * Login
      *
-     * Perform OIDC Authorization Code Flow
+     * Perform Authorization Code Flow
      *
      * @throws \Jumbojett\OpenIDConnectClientException
      */
 	protected function start()
     {
         // Get our login handler
-        $handler = \IPS\oidc\Manager\Configuration::i()->loginHandler;
+        $handler = \IPS\okta\Manager\Configuration::i()->loginHandler;
 
         // If we dont have a handler enabled
         if ( $handler AND $handler->enabled )
@@ -52,7 +52,7 @@ class _login extends \IPS\Dispatcher\Controller
             try
             {
             	// Get our selected provider
-	            $provider = \IPS\oidc\Integration\Provider::load( $handler->settings['oidc_provider'] );
+	            $provider = \IPS\okta\Integration\Provider::load( $handler->settings['okta_provider'] );
 
                 // Start authentication flow
                 $oidc = new OpenIDConnectClient( $provider->getProvider(), $provider->getClientId(), $provider->getClientSecret() );
@@ -72,23 +72,23 @@ class _login extends \IPS\Dispatcher\Controller
 	            }
 
 	            // Set redirect URL
-	            $oidc->setRedirectURL( \IPS\oidc\Manager\Configuration::i()->redirectUrl );
+	            $oidc->setRedirectURL( \IPS\okta\Manager\Configuration::i()->redirectUrl );
 
                 // Process authorization and authentication
 	            $oidc->authenticate();
 
 	            // Process the login
-				\IPS\oidc\Manager\Configuration::i()->processLogin( $oidc, $provider );
+				\IPS\okta\Manager\Configuration::i()->processLogin( $oidc, $provider );
             }
 
             // Catch our errors
             catch ( OpenIDConnectClientException $exception )
             {
                 // Log the exception
-                \IPS\Log::log( $exception, 'oidc' );
+                \IPS\Log::log( $exception, 'okta' );
 
                 // Redirect to error page
-                \IPS\Output::i()->redirect( \IPS\Http\Url::internal( 'app=oidc&module=system&controller=login&do=error', 'front', 'oidc_error' )->setQueryString( array( 'code' => $exception->getCode(), 'description' => $exception->getMessage() ) ) );
+                \IPS\Output::i()->redirect( \IPS\Http\Url::internal( 'app=okta&module=system&controller=login&do=error', 'front', 'okta_error' )->setQueryString( array( 'code' => $exception->getCode(), 'description' => $exception->getMessage() ) ) );
             }
         }
 
@@ -96,10 +96,10 @@ class _login extends \IPS\Dispatcher\Controller
         else
         {
             // Log the exception
-            \IPS\Log::log( 'oidc_error_login_handler_disabled', 'oidc' );
+            \IPS\Log::log( 'okta_error_login_handler_disabled', 'okta' );
 
             // Redirect to error page
-            \IPS\Output::i()->redirect( \IPS\Http\Url::internal( 'app=oidc&module=system&controller=login&do=error', 'front', 'oidc_error' )->setQueryString( array( 'code' => '1', 'description' => 'oidc_error_login_handler_disabled' ) ) );
+            \IPS\Output::i()->redirect( \IPS\Http\Url::internal( 'app=okta&module=system&controller=login&do=error', 'front', 'okta_error' )->setQueryString( array( 'code' => '1', 'description' => 'okta_error_login_handler_disabled' ) ) );
         }
     }
 
@@ -116,7 +116,7 @@ class _login extends \IPS\Dispatcher\Controller
         \IPS\Output::i()->bodyClasses[] = 'ipsLayout_minimal';
         \IPS\Output::i()->sidebar['enabled'] = FALSE;
         \IPS\Output::i()->pageCaching = FALSE;
-        \IPS\Output::i()->title = \IPS\Member::loggedIn()->language()->addToStack( 'oidc_error' );
+        \IPS\Output::i()->title = \IPS\Member::loggedIn()->language()->addToStack( 'okta_error' );
         \IPS\Output::i()->output = \IPS\Theme::i()->getTemplate( 'system' )->error( \IPS\Request::i()->code, \IPS\Request::i()->description );
     }
 }

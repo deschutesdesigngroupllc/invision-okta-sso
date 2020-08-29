@@ -1,10 +1,10 @@
 {
     "core": {
         "FileStorage": {
-            "Certificate": "IPS\\oidc\\extensions\\core\\FileStorage\\Certificate"
+            "Certificate": "IPS\\okta\\extensions\\core\\FileStorage\\Certificate"
         },
         "MemberSync": {
-            "MemberSync": "IPS\\oidc\\extensions\\core\\MemberSync\\MemberSync"
+            "MemberSync": "IPS\\okta\\extensions\\core\\MemberSync\\MemberSync"
         }
     }
 }

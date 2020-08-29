@@ -6,7 +6,7 @@ if ( !\defined( '\IPS\SUITE_UNIQUE_KEY' ) )
 	exit;
 }
 
-abstract class oidc_hook_loginHandlers extends _HOOK_CLASS_
+abstract class okta_hook_loginHandlers extends _HOOK_CLASS_
 {
 	/**
 	 * Get all handler classes
@@ -19,7 +19,7 @@ abstract class oidc_hook_loginHandlers extends _HOOK_CLASS_
 		$classes = parent::handlerClasses();
       
       	// Add our login handler
-        $classes[] = 'IPS\oidc\Login\Handler\OIDC';
+        $classes[] = 'IPS\okta\Login\Handler\Okta';
 
       	// Return the login handlers
       	return $classes;	

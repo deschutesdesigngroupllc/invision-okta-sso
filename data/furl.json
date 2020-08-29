@@ -1,17 +1,17 @@
 {
   "topLevel": "",
   "pages": {
-    "oidc_login": {
-      "friendly": "oidc/login",
-      "real": "app=oidc&module=system&controller=login"
+    "okta_login": {
+      "friendly": "sso/login",
+      "real": "app=okta&module=system&controller=login"
     },
-    "oidc_start": {
-      "friendly": "oidc/login/start",
-      "real": "app=oidc&module=system&controller=login&do=start"
+    "okta_start": {
+      "friendly": "sso/login/start",
+      "real": "app=okta&module=system&controller=login&do=start"
     },
-    "oidc_error": {
-      "friendly": "oidc/login/error",
-      "real": "app=oidc&module=system&controller=login&do=error"
+    "okta_error": {
+      "friendly": "sso/login/error",
+      "real": "app=okta&module=system&controller=login&do=error"
     }
   }
 }

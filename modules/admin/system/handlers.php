@@ -1,6 +1,6 @@
 <?php
 
-namespace IPS\oidc\modules\admin\system;
+namespace IPS\okta\modules\admin\system;
 
 /* To prevent PHP errors (extending class does not exist) revealing path */
 if ( !\defined( '\IPS\SUITE_UNIQUE_KEY' ) )
@@ -14,6 +14,11 @@ if ( !\defined( '\IPS\SUITE_UNIQUE_KEY' ) )
  */
 class _handlers extends \IPS\Dispatcher\Controller
 {
+	/**
+	 * @brief	Has been CSRF-protected
+	 */
+	public static $csrfProtected = TRUE;
+
 	/**
 	 * Execute
 	 *

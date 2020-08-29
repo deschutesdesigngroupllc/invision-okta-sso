@@ -45,7 +45,7 @@ if ( array_key_exists( 'X-Ipb-Webhook-Authentication', getallheaders() ) )
 						try
 						{
 							// Find member
-							$sub = \IPS\Db::i()->select( '*', 'oidc_members', array( 'sub=?', $user['id'] ) )->first();
+							$sub = \IPS\Db::i()->select( '*', 'okta_members', array( 'sub=?', $user['id'] ) )->first();
 
 							// Load the member
 							$member = \IPS\Member::load( $sub['member_id'] );

@@ -1,21 +1,21 @@
 <?php
 
 /**
- * @brief		OIDC Single Sign-On Application Class
+ * @brief		Okta Single-Sign On (SSO)
  * @author		<a href='https://www.deschutesdesigngroup.com'>Deschutes Design Group LLC</a>
  * @copyright	(c) 2019 Deschutes Design Group LLC
  * @package		Invision Community
- * @subpackage	OIDC Single Sign-On
+ * @subpackage	Okta Single Sign-On (SSO)
  * @since		07 Jul 2019
  * @version		
  */
  
-namespace IPS\oidc;
+namespace IPS\okta;
 
-require_once \IPS\ROOT_PATH . '/applications/oidc/interface/vendor/autoload.php';
+require_once \IPS\ROOT_PATH . '/applications/okta/interface/vendor/autoload.php';
 
 /**
- * OIDC Single Sign-On Application Class
+ * Okta Single Sign-On (SSO) Application Class
  */
 class _Application extends \IPS\Application
 {

@@ -1,6 +1,6 @@
 <?php
 
-namespace IPS\oidc\Manager;
+namespace IPS\okta\Manager;
 
 /* To prevent PHP errors (extending class does not exist) revealing path */
 
@@ -15,7 +15,7 @@ if ( !\defined( '\IPS\SUITE_UNIQUE_KEY' ) )
 class _Configuration extends \IPS\Patterns\Singleton
 {
     /**
-     * OIDC Login Handler
+     * Okta Login Handler
      *
      * @var null
      */
@@ -36,16 +36,16 @@ class _Configuration extends \IPS\Patterns\Singleton
     public function __construct()
     {
         // Find our login handler
-        $this->loginHandler = \IPS\Login\Handler::findMethod( 'IPS\oidc\Login\Handler\OIDC' );
+        $this->loginHandler = \IPS\Login\Handler::findMethod( 'IPS\okta\Login\Handler\Okta' );
 
         // Set redirect URL
-        $this->redirectUrl = \IPS\Http\Url::internal( 'app=oidc&module=system&controller=login&do=start', 'front' )->__toString();
+        $this->redirectUrl = \IPS\Http\Url::internal( 'app=okta&module=system&controller=login&do=start', 'front' )->__toString();
     }
 
 	/**
 	 * @param  OpenIDConnectClient  $oidc
 	 */
-    public function processLogin( OpenIDConnectClient $oidc, \IPS\oidc\Integration\Provider $provider )
+    public function processLogin( OpenIDConnectClient $oidc, \IPS\okta\Integration\Provider $provider )
     {
 	    // Check if we have someone logged in already
 	    if ( \IPS\Member::loggedIn()->member_id )
@@ -61,7 +61,7 @@ class _Configuration extends \IPS\Patterns\Singleton
 	    try
 	    {
 		    // Get the associated member to the sub claim
-		    $member = \IPS\Db::i()->select( '*', 'oidc_members', array( 'sub=?', $token->sub ) )->first();
+		    $member = \IPS\Db::i()->select( '*', 'okta_members', array( 'sub=?', $token->sub ) )->first();
 
 		    // Try and load the member
 		    $member = \IPS\Member::load( $member['member_id'] );
@@ -92,7 +92,7 @@ class _Configuration extends \IPS\Patterns\Singleton
 	    $success->process();
 
 	    // Update their SSO login link
-	    \IPS\Db::i()->insert( 'oidc_members', array( 'member_id' => $member->member_id, 'sub' => $token->sub, 'id_token' => $oidc->getIdToken(), 'access_token' => $oidc->getAccessToken(), 'session_id' => session_id() ), TRUE );
+	    \IPS\Db::i()->insert( 'okta_members', array( 'member_id' => $member->member_id, 'sub' => $token->sub, 'id_token' => $oidc->getIdToken(), 'access_token' => $oidc->getAccessToken(), 'session_id' => session_id() ), TRUE );
 
 	    // Redirect to previous page
 	    \IPS\Output::i()->redirect( \IPS\Http\Url::internal( '' )->setQueryString( '_fromLogin', 1 ) );
@@ -128,10 +128,10 @@ class _Configuration extends \IPS\Patterns\Singleton
 	    catch ( \IPS\Login\Exception $exception )
 	    {
 		    // Log the exception
-		    \IPS\Log::log( $exception, 'oidc' );
+		    \IPS\Log::log( $exception, 'okta' );
 
 		    // Redirect to error page
-		    \IPS\Output::i()->redirect( \IPS\Http\Url::internal( 'app=oidc&module=system&controller=login&do=error', 'front', 'oidc_error' )->setQueryString( array( 'code' => $exception->getCode(), 'description' => $exception->getMessage() ) ) );
+		    \IPS\Output::i()->redirect( \IPS\Http\Url::internal( 'app=okta&module=system&controller=login&do=error', 'front', 'okta_error' )->setQueryString( array( 'code' => $exception->getCode(), 'description' => $exception->getMessage() ) ) );
 	    }
     }
 }

@@ -3,7 +3,7 @@
         "method": "createTable",
         "params": [
             {
-                "name": "oidc_members",
+                "name": "okta_members",
                 "columns": {
                     "member_id": {
                         "name": "member_id",
@@ -81,7 +81,7 @@
         "method": "createTable",
         "params": [
             {
-                "name": "oidc_integrations",
+                "name": "okta_integrations",
                 "columns": {
                     "id": {
                         "name": "id",
@@ -341,172 +341,6 @@
                         "values": null,
                         "allow_null": false,
                         "default": "1",
-                        "comment": "",
-                        "unsigned": true,
-                        "zerofill": false,
-                        "auto_increment": false,
-                        "binary": false
-                    }
-                },
-                "indexes": {
-                    "PRIMARY": {
-                        "type": "primary",
-                        "name": "PRIMARY",
-                        "columns": [
-                            "id"
-                        ],
-                        "length": [
-                            null
-                        ]
-                    }
-                }
-            }
-        ]
-    },
-    "3": {
-        "method": "createTable",
-        "params": [
-            {
-                "name": "oidc_tasks",
-                "columns": {
-                    "id": {
-                        "name": "id",
-                        "type": "BIGINT",
-                        "length": "20",
-                        "unsigned": true,
-                        "zerofill": false,
-                        "binary": false,
-                        "allow_null": false,
-                        "default": null,
-                        "auto_increment": true,
-                        "comment": "ID Number"
-                    },
-                    "key": {
-                        "name": "key",
-                        "type": "VARCHAR",
-                        "length": 255,
-                        "decimals": null,
-                        "values": null,
-                        "allow_null": true,
-                        "default": null,
-                        "comment": "",
-                        "unsigned": false,
-                        "zerofill": false,
-                        "auto_increment": false,
-                        "binary": false
-                    },
-                    "company": {
-                        "name": "company",
-                        "type": "VARCHAR",
-                        "length": 255,
-                        "decimals": null,
-                        "values": null,
-                        "allow_null": true,
-                        "default": null,
-                        "comment": "",
-                        "unsigned": false,
-                        "zerofill": false,
-                        "auto_increment": false,
-                        "binary": false
-                    },
-                    "last_run": {
-                        "name": "last_run",
-                        "type": "INT",
-                        "length": 10,
-                        "decimals": null,
-                        "values": null,
-                        "allow_null": false,
-                        "default": "0",
-                        "comment": "",
-                        "unsigned": false,
-                        "zerofill": false,
-                        "auto_increment": false,
-                        "binary": false
-                    }
-                },
-                "indexes": {
-                    "PRIMARY": {
-                        "type": "primary",
-                        "name": "PRIMARY",
-                        "columns": [
-                            "id"
-                        ],
-                        "length": [
-                            null
-                        ]
-                    }
-                }
-            }
-        ]
-    },
-    "4": {
-        "method": "createTable",
-        "params": [
-            {
-                "name": "oidc_tasks_logs",
-                "columns": {
-                    "id": {
-                        "name": "id",
-                        "type": "BIGINT",
-                        "length": "20",
-                        "unsigned": true,
-                        "zerofill": false,
-                        "binary": false,
-                        "allow_null": false,
-                        "default": null,
-                        "auto_increment": true,
-                        "comment": "ID Number"
-                    },
-                    "message": {
-                        "name": "message",
-                        "type": "MEDIUMTEXT",
-                        "length": null,
-                        "decimals": null,
-                        "values": null,
-                        "allow_null": true,
-                        "default": null,
-                        "comment": "",
-                        "unsigned": false,
-                        "zerofill": false,
-                        "auto_increment": false,
-                        "binary": false
-                    },
-                    "code": {
-                        "name": "code",
-                        "type": "INT",
-                        "length": 10,
-                        "decimals": null,
-                        "values": null,
-                        "allow_null": false,
-                        "default": "0",
-                        "comment": "",
-                        "unsigned": true,
-                        "zerofill": false,
-                        "auto_increment": false,
-                        "binary": false
-                    },
-                    "time": {
-                        "name": "time",
-                        "type": "INT",
-                        "length": 10,
-                        "decimals": null,
-                        "values": null,
-                        "allow_null": false,
-                        "default": "0",
-                        "comment": "",
-                        "unsigned": false,
-                        "zerofill": false,
-                        "auto_increment": false,
-                        "binary": false
-                    },
-                    "task": {
-                        "name": "task",
-                        "type": "BIGINT",
-                        "length": 20,
-                        "decimals": null,
-                        "values": [],
-                        "allow_null": false,
-                        "default": "0",
                         "comment": "",
                         "unsigned": true,
                         "zerofill": false,

@@ -6,7 +6,7 @@ if ( !\defined( '\IPS\SUITE_UNIQUE_KEY' ) )
 	exit;
 }
 
-class oidc_hook_logout extends _HOOK_CLASS_
+class okta_hook_logout extends _HOOK_CLASS_
 {
 	/**
 	 * Log a user out
@@ -26,7 +26,7 @@ class oidc_hook_logout extends _HOOK_CLASS_
 		try
 		{
             // Load provider
-            $provider = \IPS\oidc\Integration\Provider::load( \IPS\oidc\Manager\Configuration::i()->loginHandler->settings['oidc_provider'] );
+            $provider = \IPS\okta\Integration\Provider::load( \IPS\okta\Manager\Configuration::i()->loginHandler->settings['okta_provider'] );
 
 			// Do we have a specific logout url
 			if ( $provider->getLogoutUrl() )

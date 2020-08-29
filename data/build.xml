@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<build>
+ <module key="admin/integrations"><![CDATA[{"default_controller":"","protected":0}]]></module>
+ <module key="admin/system"><![CDATA[{"default_controller":"","protected":false}]]></module>
+ <module key="front/system"><![CDATA[{"default_controller":"","protected":0}]]></module>
+ <hook key="loginHandlers"><![CDATA[{"type":"C","class":"\\IPS\\Login\\Handler"}]]></hook>
+ <hook key="login"><![CDATA[{"type":"C","class":"\\IPS\\core\\modules\\front\\system\\login"}]]></hook>
+ <hook key="logout"><![CDATA[{"type":"C","class":"\\IPS\\Login"}]]></hook>
+ <hook key="register"><![CDATA[{"type":"C","class":"\\IPS\\core\\modules\\front\\system\\register"}]]></hook>
+ <hook key="userBar"><![CDATA[{"type":"S","class":"\\IPS\\Theme\\class_core_front_global"}]]></hook>
+ <hook key="member"><![CDATA[{"type":"C","class":"\\IPS\\Member"}]]></hook>
+</build>

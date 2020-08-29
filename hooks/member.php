@@ -6,20 +6,20 @@ if ( !\defined( '\IPS\SUITE_UNIQUE_KEY' ) )
 	exit;
 }
 
-class oidc_hook_member extends _HOOK_CLASS_
+class okta_hook_member extends _HOOK_CLASS_
 {
 	/**
-     * Get the member's OIDC login link
+     * Get the member's SSO login link
      *
 	 * @return |null
 	 */
 	public function oidcLoginLink()
     {
-        // Try and get the memebrs OIDC login link
+        // Try and get the memebrs SSO login link
 	    try
 	    {
             // Load the SSO link
-            $link = \IPS\Db::i()->select( '*', 'oidc_members', array( 'member_id=?', $this->member_id ) )->first();
+            $link = \IPS\Db::i()->select( '*', 'okta_members', array( 'member_id=?', $this->member_id ) )->first();
 
             // Return the link
             return $link;

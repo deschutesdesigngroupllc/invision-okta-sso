@@ -1,6 +1,6 @@
 <?php
 
-namespace IPS\oidc\modules\admin\integrations;
+namespace IPS\okta\modules\admin\integrations;
 
 /* To prevent PHP errors (extending class does not exist) revealing path */
 if ( !\defined( '\IPS\SUITE_UNIQUE_KEY' ) )
@@ -17,7 +17,12 @@ class _providers extends \IPS\Node\Controller
 	/**
 	 * Node Class
 	 */
-	protected $nodeClass = 'IPS\oidc\Integration\Provider';
+	protected $nodeClass = 'IPS\okta\Integration\Provider';
+
+	/**
+	 * @brief	Has been CSRF-protected
+	 */
+	public static $csrfProtected = TRUE;
 	
 	/**
 	 * Execute

@@ -1,10 +1,10 @@
 {
     "integrations": {
         "providers": {
-            "providers_manage": "providers_manage"
-        },
-        "tasks": {
-            "tasks_manage": "tasks_manage"
+            "providers_manage": "providers_manage",
+            "providers_add": "providers_add",
+            "providers_edit": "providers_edit",
+            "providers_delete": "providers_delete"
         }
     }
 }

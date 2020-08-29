@@ -5,11 +5,11 @@
  * @copyright	(c) Invision Power Services, Inc.
  * @license		https://www.invisioncommunity.com/legal/standards/
  * @package		Invision Community
- * @subpackage	OIDC Sign-On Integration
+ * @subpackage	Okta Sign-On Integration (SSO)
  * @since		06 Apr 2020
  */
 
-namespace IPS\oidc\extensions\core\FileStorage;
+namespace IPS\okta\extensions\core\FileStorage;
 
 /* To prevent PHP errors (extending class does not exist) revealing path */
 if ( !\defined( '\IPS\SUITE_UNIQUE_KEY' ) )
@@ -46,7 +46,7 @@ class _Certificate
 	public function move( $offset, $storageConfiguration, $oldConfiguration=NULL )
 	{
 		// Move the file
-		\IPS\File::get( $oldConfiguration ?: 'oidc_Certificate', \IPS\oidc\Manager\Configuration::i()->loginHandler->settings['oidc_certificate_url'] )->move( $storageConfiguration );
+		\IPS\File::get( $oldConfiguration ?: 'okta_Certificate', \IPS\okta\Manager\Configuration::i()->loginHandler->settings['okta_certificate_url'] )->move( $storageConfiguration );
 	}
 
 	/**
@@ -69,7 +69,7 @@ class _Certificate
 	public function delete()
 	{
 		// Delete the file
-		$file = \IPS\File::get( 'oidc_Certificate', \IPS\oidc\Manager\Configuration::i()->loginHandler->settings['oidc_certificate_url'] );
+		$file = \IPS\File::get( 'okta_Certificate', \IPS\okta\Manager\Configuration::i()->loginHandler->settings['okta_certificate_url'] );
 		$file->delete();
 	}
 }

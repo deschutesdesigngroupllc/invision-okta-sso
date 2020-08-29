@@ -6,7 +6,7 @@ if ( !\defined( '\IPS\SUITE_UNIQUE_KEY' ) )
 	exit;
 }
 
-class oidc_hook_register extends _HOOK_CLASS_
+class okta_hook_register extends _HOOK_CLASS_
 {
 	/**
 	 * Register
@@ -19,7 +19,7 @@ class oidc_hook_register extends _HOOK_CLASS_
 		try
 		{
 			// Load provider
-			$provider = \IPS\oidc\Integration\Provider::load( \IPS\oidc\Manager\Configuration::i()->loginHandler->settings[ 'oidc_provider' ] );
+			$provider = \IPS\okta\Integration\Provider::load( \IPS\okta\Manager\Configuration::i()->loginHandler->settings[ 'okta_provider' ] );
 
 			// Do we have a specific registration url
 			if ( $provider->getRegistrationUrl() )
@@ -36,6 +36,6 @@ class oidc_hook_register extends _HOOK_CLASS_
         catch ( \OutOfRangeException $exception ) {}
 
         // Redirect to login page
-        \IPS\Output::i()->redirect( \IPS\Http\Url::internal( 'app=oidc&module=system&controller=login', 'front', 'oidc_login' ) );
+        \IPS\Output::i()->redirect( \IPS\Http\Url::internal( 'app=okta&module=system&controller=login', 'front', 'okta_login' ) );
     }
 }

@@ -5,11 +5,11 @@
  * @copyright	(c) Invision Power Services, Inc.
  * @license		https://www.invisioncommunity.com/legal/standards/
  * @package		Invision Community
- * @subpackage	OIDC Sign-On Integration
+ * @subpackage	Okta Sign-On Integration (SSO)
  * @since		20 Apr 2020
  */
 
-namespace IPS\oidc\extensions\core\MemberSync;
+namespace IPS\okta\extensions\core\MemberSync;
 
 /* To prevent PHP errors (extending class does not exist) revealing path */
 if ( !\defined( '\IPS\SUITE_UNIQUE_KEY' ) )
@@ -123,7 +123,7 @@ class _MemberSync
 	public function onDelete( $member )
 	{
 		// Delete SSO login links
-		\IPS\Db::i()->delete( 'oidc_members', array( 'member_id' => $member->member_id ) );
+		\IPS\Db::i()->delete( 'okta_members', array( 'member_id' => $member->member_id ) );
 	}
 
 	/**

@@ -1,6 +1,6 @@
 <?php
 
-namespace IPS\oidc\Integration;
+namespace IPS\okta\Integration;
 
 interface Factory
 {
