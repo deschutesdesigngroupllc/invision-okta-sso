@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <language>
- <app key="okta" version="10004">
+ <app key="okta" version="10005">
   <word key="__app_okta" js="0">Single Sign-On with Okta (SSO)</word>
   <word key="menutab__okta" js="0">Single Sign-On</word>
   <word key="menutab__okta_icon" js="0">sign-in</word>
