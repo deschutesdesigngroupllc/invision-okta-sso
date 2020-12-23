@@ -12,7 +12,7 @@
  
 namespace IPS\okta;
 
-require_once \IPS\ROOT_PATH . '/applications/okta/interface/vendor/autoload.php';
+require_once \IPS\ROOT_PATH . '/applications/okta/sources/vendor/autoload.php';
 
 /**
  * Okta Single Sign-On (SSO) Application Class
