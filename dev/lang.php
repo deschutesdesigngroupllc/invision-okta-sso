@@ -23,6 +23,9 @@ $lang = array(
 	'r__providers_edit' => 'Can edit an identity provider?',
 	'r__providers_delete' => 'Can delete an identity provider?',
 
+    // File Storage
+	'filestorage__okta_Certificate' => 'Okta Single Sign-On (SSO)',
+
     // Login Handler
     'okta_login' => 'Login with Okta',
     'okta_login_success' => 'You have successfully logged in!',
