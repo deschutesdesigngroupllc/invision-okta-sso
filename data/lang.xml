@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <language>
- <app key="okta" version="10007">
+ <app key="okta" version="10008">
   <word key="__app_okta" js="0">Single Sign-On with Okta (SSO)</word>
   <word key="menutab__okta" js="0">Single Sign-On</word>
   <word key="menutab__okta_icon" js="0">sign-in</word>
@@ -14,6 +14,7 @@
   <word key="r__providers_add" js="0">Can add an identity provider?</word>
   <word key="r__providers_edit" js="0">Can edit an identity provider?</word>
   <word key="r__providers_delete" js="0">Can delete an identity provider?</word>
+  <word key="filestorage__okta_Certificate" js="0">Okta Single Sign-On (SSO)</word>
   <word key="okta_login" js="0">Login with Okta</word>
   <word key="okta_login_success" js="0">You have successfully logged in!</word>
   <word key="okta_login_handler" js="0">Single Sign-On with Okta</word>
