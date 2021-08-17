@@ -12,13 +12,20 @@
  
 namespace IPS\okta;
 
-require_once \IPS\ROOT_PATH . '/applications/okta/sources/vendor/autoload.php';
-
 /**
  * Okta Single Sign-On (SSO) Application Class
  */
 class _Application extends \IPS\Application
 {
+	/**
+	 * _Application constructor.
+	 */
+	public function __construct()
+	{
+		// Load vendor library
+		require_once static::getRootPath() . '/applications/okta/sources/vendor/autoload.php';
+	}
+
 	/**
 	 * [Node] Get Icon for tree
 	 *
