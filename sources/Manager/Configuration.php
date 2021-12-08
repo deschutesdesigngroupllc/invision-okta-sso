@@ -37,7 +37,7 @@ class _Configuration extends \IPS\Patterns\Singleton
         $this->loginHandler = \IPS\Login\Handler::findMethod('IPS\okta\Login\Handler\Okta');
 
         // Set redirect URL
-        $this->redirectUrl = \IPS\Http\Url::internal('app=okta&module=system&controller=login&do=start', 'front', 'okta_start')->__toString();
+        $this->redirectUrl = \IPS\Http\Url::internal('app=okta&module=system&controller=login', 'front', 'okta_login')->__toString();
     }
 
     /**

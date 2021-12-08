@@ -268,11 +268,11 @@ class _Provider extends \IPS\Node\Model implements \IPS\okta\Integration\Factory
      */
     public function testSettings()
     {
-    	// Get our OIDC configuration
+        // Get our OIDC configuration
         $configUrl = rtrim($this->provider, "/") . "/.well-known/openid-configuration";
 
         // Make our test request
-		$response = \IPS\Http\Url::external($configUrl)->request()->get();
+        $response = \IPS\Http\Url::external($configUrl)->request()->get();
 
         // If we got a response
         if ($response->httpResponseCode == 200 and $response->content != '') {

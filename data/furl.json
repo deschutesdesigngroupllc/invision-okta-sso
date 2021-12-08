@@ -5,10 +5,6 @@
       "friendly": "sso/login",
       "real": "app=okta&module=system&controller=login"
     },
-    "okta_start": {
-      "friendly": "sso/login/start",
-      "real": "app=okta&module=system&controller=login&do=start"
-    },
     "okta_error": {
       "friendly": "sso/login/error",
       "real": "app=okta&module=system&controller=login&do=error"

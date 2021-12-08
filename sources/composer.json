@@ -17,10 +17,9 @@
   ],
   "homepage": "https://www.deschutesdesigngroup.com/",
   "require": {
-    "jumbojett/openid-connect-php": "^v0.9.1"
+    "jumbojett/openid-connect-php": "^v0.9"
   },
   "require-dev": {
-    "deschutesdesigngroupllc/ips" : "dev-master",
     "squizlabs/php_codesniffer": "^3.5"
   },
   "autoload": {
