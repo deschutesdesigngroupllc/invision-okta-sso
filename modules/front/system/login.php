@@ -22,54 +22,41 @@ class _login extends \IPS\Dispatcher\Controller
      */
     protected function manage()
     {
-        // Do not cached version of this page
-        \IPS\Request::i()->setCookie('noCache', 1);
+        // Check if we have someone logged in already
+        if (\IPS\Member::loggedIn()->member_id) {
+            // Redirect to previous page
+            return \IPS\Output::i()->redirect(\IPS\Http\Url::internal(''));
+        }
 
-        // Set session login
-        \IPS\Session::i()->setLocation(\IPS\Http\Url::internal('app=okta&module=system&controller=login', 'front', 'okta_login'), array(), 'loc_logging_in');
-
-        // Redirect to login page
-        \IPS\Output::i()->redirect(\IPS\Http\Url::internal('app=okta&module=system&controller=login&do=start', 'front', 'okta_start'));
-    }
-
-    /**
-     * Login
-     *
-     * Perform Authorization Code Flow
-     *
-     * @throws \Jumbojett\OpenIDConnectClientException
-     */
-    protected function start()
-    {
         // Get our login handler
         $handler = \IPS\okta\Manager\Configuration::i()->loginHandler;
 
         // If we dont have a handler enabled
-        if ($handler and $handler->enabled) {
+        if ($handler && $handler->enabled) {
+            // Get our selected provider
+            $provider = \IPS\okta\Integration\Provider::load($handler->settings['okta_provider']);
+
+            // Start authentication flow
+            $oidc = new OpenIDConnectClient($provider->getProvider(), $provider->getClientId(), $provider->getClientSecret());
+
+            // Add scopes
+            $oidc->addScope($provider->getScopes());
+
+            // Set SSL settings
+            $oidc->setVerifyHost($provider->setVerifyHost());
+            $oidc->setVerifyPeer($provider->setVerifyPeer());
+
+            // If we are using a custom certificate
+            if ($provider->getCertificate()) {
+                // Set the cert path
+                $oidc->setCertPath($provider->getCertificatePath());
+            }
+
+            // Set redirect URL
+            $oidc->setRedirectURL(\IPS\okta\Manager\Configuration::i()->redirectUrl);
+
             // Try and authenticate
             try {
-                // Get our selected provider
-                $provider = \IPS\okta\Integration\Provider::load($handler->settings['okta_provider']);
-
-                // Start authentication flow
-                $oidc = new OpenIDConnectClient($provider->getProvider(), $provider->getClientId(), $provider->getClientSecret());
-
-                // Add scopes
-                $oidc->addScope($provider->getScopes());
-
-                // Set SSL settings
-                $oidc->setVerifyHost($provider->setVerifyHost());
-                $oidc->setVerifyPeer($provider->setVerifyPeer());
-
-                // If we are using a custom certificate
-                if ($provider->getCertificate()) {
-                    // Set the cert path
-                    $oidc->setCertPath($provider->getCertificatePath());
-                }
-
-                // Set redirect URL
-                $oidc->setRedirectURL(\IPS\okta\Manager\Configuration::i()->redirectUrl);
-
                 // Process authorization and authentication
                 $oidc->authenticate();
 
